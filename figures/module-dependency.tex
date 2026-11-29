@@ -1,0 +1,36 @@
+% Chapter 3 (Dependency): the report formatter and article search depend on
+% each other vs. a summary-archive module below both, so dependencies flow
+% one way.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=26mm, minimum height=7mm, font=\figtext\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=20mm, minimum height=6mm,
+                font=\figsmall, align=center},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    q/.style={font=\figtext\bfseries, fill=white, inner sep=0.6pt},
+    amb/.style={->, draw=ink, dashed},
+    tag/.style={font=\figtiny, text=mid},
+  ]
+  \node[ttl] at (-11, 12) {\tr{처음: 서로 물고 물린 의존 관계}{Before: modules depending on each other}};
+  \node[sub] at (-11, 7.5) {\tr{리포트 포맷터와 기사 검색이 서로의 결과를 쓴다}{the formatter and search each use the other's output}};
+  \node[mod] (fm) at (0, -2) {\tr{리포트 포맷터}{Report formatter}};
+  \node[mod] (sr) at (66, -2) {\tr{기사 검색}{Article search}};
+  \draw[arr] ([yshift=1.5mm]fm.east) -- node[tag, above=0.3mm] {\tr{리포트 파일}{report files}} ([yshift=1.5mm]sr.west);
+  \draw[arr] ([yshift=-1.5mm]sr.west) -- node[tag, below=0.3mm] {\tr{지난 기사}{past articles}} ([yshift=-1.5mm]fm.west -| fm.east);
+
+  \draw[soft] (-11, -13) -- (79, -13);
+
+  \node[ttl] at (-11, -19) {\tr{개선: 한 방향으로 흐르는 의존 관계}{After: dependencies flowing one way}};
+  \node[sub] at (-11, -23.5) {\tr{둘 다 필요한 것을 요약 보관 모듈로 떼어 낸다}{what both need moves into a summary archive module}};
+  \node[mod] (sm) at (0, -36.5) {\tr{콘텐츠 요약}{Summarize}};
+  \node[mod] (ar) at (33, -36.5) {\tr{요약 보관}{Summary archive}};
+  \node[mod] (fm2) at (66, -31) {\tr{리포트 포맷터}{Report formatter}};
+  \node[mod] (sr2) at (66, -42) {\tr{기사 검색}{Article search}};
+  \draw[arr] (sm) -- (ar);
+  \draw[arr] (ar.east) -- (fm2.west);
+  \draw[arr] (ar.east) -- (sr2.west);
+\end{tikzpicture}
+\end{fig}\end{document}

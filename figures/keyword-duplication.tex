@@ -1,0 +1,41 @@
+% Chapter 3 (Duplication): the reply handler also manages keywords on its
+% own vs. one keyword-manager module that every other module asks.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=26mm, minimum height=7mm, font=\figtext\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=20mm, minimum height=6mm,
+                font=\figsmall, align=center},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    q/.style={font=\figtext\bfseries, fill=white, inner sep=0.6pt},
+    amb/.style={->, draw=ink, dashed},
+    tag/.style={font=\figtiny, text=mid},
+  ]
+  \node[ttl] at (-11, 12) {\tr{처음: 같은 일을 하는 두 모듈}{Before: two modules doing the same job}};
+  \node[sub] at (-11, 7.5) {\tr{답장 처리 모듈도 키워드를 따로 관리한다}{the reply handler manages keywords on its own too}};
+  \node[dat] (in1) at (0, 0) {\tr{설정 변경}{settings change}};
+  \node[dat] (in2) at (0, -11) {\tr{답장 메일}{reply email}};
+  \node[mod] (km) at (32, 0) {\tr{키워드 관리}{Keyword manager}};
+  \node[mod] (rp) at (32, -11) {\tr{답장 처리}{Reply handler}};
+  \node[tag, below=0.8mm of rp] {\tr{키워드도 직접 저장한다}{it stores keywords itself too}};
+  \node[mod] (sr) at (66, -5.5) {\tr{뉴스 검색}{News search}};
+  \draw[arr] (in1) -- (km);
+  \draw[arr] (in2) -- (rp);
+  \draw[amb] (km.east) -- node[q, pos=0.5] {?} (sr.west);
+  \draw[amb] (rp.east) -- node[q, pos=0.5] {?} (sr.west);
+
+  \draw[soft] (-11, -22) -- (79, -22);
+
+  \node[ttl] at (-11, -28) {\tr{개선: 한 모듈이 맡는 키워드 관리}{After: keyword handling owned by one module}};
+  \node[sub] at (-11, -32.5) {\tr{답장 처리 모듈도 키워드 관리 모듈에 요청한다}{the reply handler asks the keyword manager too}};
+  \node[dat] (in3) at (0, -40) {\tr{설정 변경}{settings change}};
+  \node[mod] (rp2) at (0, -51) {\tr{답장 처리}{Reply handler}};
+  \node[mod] (km2) at (32, -45.5) {\tr{키워드 관리}{Keyword manager}};
+  \node[mod] (sr2) at (66, -45.5) {\tr{뉴스 검색}{News search}};
+  \draw[arr] (in3.east) -- (km2.west);
+  \draw[arr] (rp2.east) -- (km2.west);
+  \draw[arr] (km2) -- (sr2);
+\end{tikzpicture}
+\end{fig}\end{document}

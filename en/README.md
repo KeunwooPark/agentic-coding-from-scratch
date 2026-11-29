@@ -51,7 +51,8 @@ On the other hand, if your goal is to build only what you need for yourself and 
 11. [CI/CD](chapter11.md)
 12. [Web/App Applications](chapter12.md)
 13. [Security](chapter13.md)
-14. [What's Next?](chapter14.md)
+14. [Development Methodology](chapter14.md)
+15. [What's Next?](chapter15.md)
 
 ## Author
 

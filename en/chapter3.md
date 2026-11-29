@@ -2,75 +2,103 @@
 
 Nobody sets out to build a complicated system. Most systems grow bigger and more complex as decisions that each made sense at the time pile up. But if you keep building on top of the wrong structure, the whole system easily becomes complicated.
 
-Think of your own home. At first, you sort things into boxes by rules of your own. Then something comes along that doesn't fit the rules, and it goes into some box anyway, even though it doesn't quite belong. After this happens enough times, you lose track of what is in which box. Only then do you fix the rules and buy more boxes.
-
-This chapter uses the ideas from Chapter 2 to look at how systems become complicated. The goal is not to judge which designs are wrong, but to learn to recognize the patterns by which systems become complicated. Once you know the patterns, you can spot them earlier next time.
+Think of your own home. At first, you sort things into boxes by rules of your own. Then something comes along that doesn't fit the rules, and it goes into some box anyway, even though it doesn't quite belong. After this happens enough times, you lose track of what is in which box. Only then do you fix the rules and buy more boxes. This chapter uses the ideas from Chapter 2 to look at how systems become complicated, and why it matters to design from the point of view of the whole system.
 
 ## Complex versus complicated
 
 One thing I want to stress is that a complex system and a complicated system are different. A system can be as complex as it needs to be. You can't make a space shuttle simple. The harder the job a system does, the more complex it naturally becomes. But even a complex system can be made easy to understand.
 
-This distinction follows Don Norman's *Living with Complexity* (MIT Press, 2010). Norman treats complexity as a state of the world, and complicatedness as the confusion people feel, a state of mind. This chapter is about the complicatedness that could have been avoided, not the complexity that can't.
+This distinction follows Don Norman's *Living with Complexity* (MIT Press, 2010). Norman treats complexity as a state of the world, and complicatedness as the confusion people feel, a state of mind. This chapter is about the complicatedness that can be avoided, not the complexity that can't.
 
 ## Six patterns that make systems complicated
 
-The six patterns below show up often as software grows. For each one, we start with an everyday example, then look at how it appears in an AI agent and what causes it in terms of Chapter 2's ideas.
+The six patterns below show up often as software grows. For each one, we start with an everyday example, then look at how the pattern appears in a system and what goes wrong in terms of Chapter 2's ideas.
 
-### Mixed criteria for splitting
+For the system, we keep using the news summary report system from Chapter 2. It started out neatly split into five modules. Now imagine that over several months you asked an AI to add features to it, one at a time. Each request made sense at the time, but the system slowly becomes complicated.
+
+### Ambiguity
+
+The roles of the modules in a system must not be ambiguous. But you can't foresee every case from the start, so sooner or later situations come up that the original criteria can't settle.
 
 Say you organize the folders on your computer by project, and one day you create a folder called "2025." Where do the files for Project A, which you worked on in 2025, go: the "Project A" folder or the "2025" folder? With no set answer, you put them in different places each time, and later you have to search both whenever you look for something.
 
-The same thing happens when you split an AI agent into roles. If some roles are split by topic (work, schedule, finances) and others by the model they use (a fast small model, an accurate large model), there is no single answer to which role should handle a given request.
+The same thing happens in the news summary report system. At first there was a single summarize module. Then, because economic news needs careful summaries of the numbers, you added a separate "economic news summary" module. A while later, you wanted YouTube videos summarized too, so you added a "video summary" module. The first new module was split off by topic, the second by content format. So which module should summarize a video about economic news? With no set answer, the AI picks a different module each time, and the same kind of video gets summarized a different way from day to day.
 
-The cause is that there is more than one criterion for splitting. In Chapter 2's terms, the split cannot guarantee Mutually Exclusive.
+The cause of the problem is that the two criteria for splitting are independent of each other. Take the news summary report example. Here the trouble comes from turning two independent categories, "video" and "economy," into modules at the same level. In Chapter 2's terms, the modules are not Mutually Exclusive. When modules with different purposes are scattered like this, you need to ask whether each module is really necessary, and split the modules again by a single criterion. In the news summary report system, what matters for "summarizing" is the content, not its format. So it's better to split the summary modules by topic only, like "economic news summary," and put a "video to text" module in front of them, so the system can handle economic news both as video and as text.
 
-### The same information in two places
+![Two ways to split the summary modules. Above, two criteria, topic and format, are mixed, so it is unclear which module should handle an economy video. Below, the modules are split by topic only, and videos are turned into text first.](../img/en/summary-split.png)
+
+### Duplication
+
+There should be only one module for each job, and each piece of information should live in only one place. But as you add features one by one, it is easy for a new feature to end up doing a job that an existing module already does. And once two modules do the same job, the information that job needs naturally ends up in two places as well.
 
 If you keep a contact both in your phone and in a notebook, someday you'll update only one of them. From then on, you can't tell which number is right.
 
-In an AI agent, this easily happens with the user's preferences. There is a profile document the user wrote, and the agent's automatic memory feature also builds up its own conclusions about the user with every conversation. Without a rule for which one is the original, checking what the agent knows about the user means opening both and guessing which one is newer.
+In the news summary report system, this happened to the job of handling keywords. At first, a "keyword manager" module managed the keywords written in the settings file, and the news search module got its keywords from the keyword manager. Then you added a feature that adds a keyword when you reply to the report email with "Add this keyword too." But instead of having this reply handler ask the keyword manager, the AI built it to save the keywords it received in a separate "user preferences" note by itself. It also changed the news search module to get keywords from both places. Now two modules manage keywords, and the keyword list lives in two places. If you delete a keyword from the settings file and still keep getting news about it, finding out why means opening up both modules.
 
-The cause is that two modules are responsible for storing the same information. That is not Mutually Exclusive, and as a result "memory" becomes a leaky abstraction.
+The cause of the problem is that two modules are doing the same job (managing keywords). In Chapter 2's terms, they are not Mutually Exclusive, and as a result "keywords" becomes a leaky abstraction: to change a single keyword, you have to know the detail of which module holds it. In this case, before building a new feature, first check whether a module already does that job, and if so, hand the job to that module. In the news summary report system, only the keyword manager handles keywords. The reply handler doesn't save keywords itself; it asks the keyword manager to add them, and the news search module gets keywords only from the keyword manager. Only the keyword manager needs to know where and how the keywords are stored.
 
-### Original and copy swapped
+![Two structures for handling keywords. Above, the reply handler does the same job as the keyword manager on its own, so it is unclear which one the news search module should follow. Below, the keyword manager alone handles keywords, and the other modules ask it.](../img/en/keyword-duplication.png)
 
-A book's index is made from the text. If the index is damaged, you rebuild it from the text. But if you get into the habit of editing the index first and the text later, at some point there will be things in the index that aren't in the text. Now, if the index is damaged, there's no way to recover it.
+### Dependency
 
-AI agents often use a search database (an index) to find memories. The search database should be a copy made from the note files, that is, derived data. But if new material goes into the search database first and is copied to the note files later, the database becomes the real original and the note files become the copy. The original on paper and the original in practice have drifted apart.
+Modules depend on other modules. If module A takes and uses module B's output, A depends on B. These dependencies should flow in one direction. Once they get tangled and modules start depending on each other, changing or fixing any one module becomes hard.
 
-The cause is that the relationship between original and copy isn't defined, or data flows the opposite way from the relationship that was defined.
+When you put up a building, the first floor goes on the foundation, and the second floor goes on the first. The second floor depends on the first, but the first floor stands without the second. But what if part of the first-floor ceiling were hung from the second-floor floor? The moment you tear up that floor to repair the second story, the first-floor ceiling comes down with it. The two floors now depend on each other.
 
-### Two write paths
+This is what happened in the news summary report system. To answer questions like "Find that semiconductor article from last month," you added an "article search" module, which reads the report files made by the report formatter to build what it searches. So article search depends on the report formatter. A while later, to keep topics already covered last week from repeating, you changed the report formatter to ask article search for past articles before building a report. Now the report formatter depends on article search too. The two modules depend on each other. From then on, even a small change to the report format breaks article search, and when article search has a problem, no report gets made.
+
+The cause of the problem is that nobody decided the dependencies between modules; each time, whatever module was needed just got pulled in. Chapter 2 said that with well-defined interfaces you can change one module on its own. But two modules that depend on each other get tied together as if they were one, so changing one means fixing the other too. In this case, restructure the system so dependencies flow in one direction only. When two modules need each other, a common approach is to move what they both need into a separate module. In the news summary report system, you create a separate "summary archive" module that keeps past summaries. The summarize module hands its summaries to the summary archive, and the report formatter and article search each take what they need from it. Now the report formatter and article search don't need to know about each other at all.
+
+![Two dependency structures for the report formatter and article search. Above, the two modules depend on each other, so changing one breaks the other. Below, what both need is moved into a summary archive module, and dependencies flow in one direction only.](../img/en/module-dependency.png)
+
+### Exceptions
+
+A module's job should be done only through that module. That is the only way the rules the module enforces actually hold. But as you add new features, it is easy for an exceptional path to appear that skips the module and does its job directly.
 
 Say a company has two ways to spend money. One path requires approval; the other is paying directly with a company card. However carefully you design the approval process, as long as the other path is open, you can't control where the company's money goes.
 
-An AI agent's memory is the same. If you've set things up so the agent needs the user's approval to change its memory, but another feature automatically saves memories after every conversation without approval, the approval process is as good as useless.
+The keywords in the news summary report system are the same. Since fixing the duplication above, only the keyword manager handles keywords, and it applies a new keyword only after you approve it. But later you added a "learn my interests" module that automatically adds keywords based on the articles you click in the report. The AI built this module to skip the keyword manager and edit the settings file that holds the keywords directly. That makes the keyword manager's approval step as good as useless. One day, news on unrelated topics starts showing up, and you don't remember approving any such keyword.
 
-The cause is that two modules each handle the same job (writing memory) in their own way. This, too, is not Mutually Exclusive.
+The cause of the problem is that the interest-learning module skipped the keyword manager and did its job directly. In the end, two modules change keywords again, so this, too, is not Mutually Exclusive. In this case, make sure a job owned by another module is only ever requested through that module's interface. In the news summary report system, the interest-learning module doesn't touch the settings file; it only suggests new keywords to the keyword manager. The keyword manager treats these suggestions like any other request and applies them only after you approve. However many modules you add, there is still only one way for the keywords to change: through the keyword manager.
 
-### Stores with no agreement
+![Two paths for changing keywords. Above, the interest-learning module skips the keyword manager and edits the settings file directly. Below, interest learning only makes suggestions to the keyword manager, and every change goes through user approval.](../img/en/keyword-approval.png)
+
+### Mismatch
+
+For modules to work together, they need an agreement on what to exchange and how to decide things, that is, an interface. If each module decides on its own with no such agreement, their decisions will drift apart sooner or later.
 
 Say a team's to-dos are scattered across a chat app, a spreadsheet, and an issue tracker. If the chat says a task is done but the spreadsheet still says it's in progress, which do you believe?
 
-In an AI agent, too, information about ongoing work ends up in several places, such as conversation history, a record of decisions, and a task list. If you don't decide which one wins when they disagree, both the agent and the people using it have to guess every time.
+To avoid sending the same article twice, the news summary report system started filtering out "already processed" articles. The AI added this check to the fetch, summarize, and delivery modules separately, and each module decides whether an article was processed by looking at its own list. The fetch module counts articles it fetched as processed, the summarize module those it summarized, and the delivery module those it sent. One day, an article gets summarized but the email fails to send. The fetch and summarize modules decide it has been processed; the delivery module decides it hasn't. Because each module decides differently, some articles arrive twice and others never arrive at all.
 
-The cause is that the interfaces between modules aren't defined. There is no agreement on what information the stores exchange, or which takes priority when they conflict.
+The cause of the problem is that the interfaces between modules aren't defined. There is no agreement on what "processed" means, or on what the modules tell each other. In this case, give the decision to one module, and have the other modules exchange information with it according to a set agreement. In the news summary report system, add an "article status" module that keeps one status per article: "fetched," "summarized," or "sent." Each module reports to it when it finishes its step, and everyone agrees that an "already processed" article is one whose status is "sent." An article whose email failed then stays at "summarized," so it simply goes out the next day.
 
-### Flows that stop silently
+![Two structures for deciding which articles were processed. Above, each module decides on its own from its own list, so their decisions drift apart. Below, one article status module manages the article status store, and every module reports to it by the same agreement.](../img/en/article-status.png)
+
+### Transparency
+
+A module should be able to report its own state to the outside. If you can't tell whether a module is running fine or has stopped, you can't notice when something goes wrong. This matters all the more for systems that run automatically where no one is watching.
 
 You may have set up automatic backups, only to find, when you finally needed one, that they had stopped months ago. The backup stopped without telling anyone.
 
-AI agents have many flows like this: jobs that run on a schedule where no one is watching, such as collecting mail, organizing material, and backups. If such a job stops without an error message, you can't even tell when it stopped.
+The news summary report system also runs every morning where no one is watching. One day, a news site changed the structure of its pages, and the fetch module could no longer get the body of that site's articles. But the fetch module didn't raise an error; it passed along an empty body, and the summarize module quietly skipped it. The report kept arriving every morning without a problem. It just had a few fewer articles. Nobody noticed that the site's articles had been missing for months.
 
-The cause is that modules have no way to report their own state. If each job had recorded when it last succeeded, and someone checked that regularly, the stop would have shown up right away.
+The cause of the problem is that modules have no way to report their own state. The fetch module's interface carried "the article body" but not "whether it got the body properly." In this case, include a module's state in its interface along with its results, and add a module that collects those states and shows them to people. Treat silence as a problem too. In the news summary report system, the fetch module reports, for each site, whether it got the article bodies, and if not, why. A "status check" module then collects these and adds a warning to the report for any site whose articles couldn't be fetched for more than a day. You would notice the very next day after a news site changed its structure.
 
-## Six principles that prevent complicatedness
+![Two structures for handling the fetch module's state. Above, the fetch module passes along empty bodies without an error, so the report alone shows nothing wrong. Below, the fetch module reports its state too, and a status check module collects it and adds warnings to the report.](../img/en/fetch-status.png)
+
+## How to deal with complicatedness
+
+We have talked about complicatedness as a problem, but a system becoming complicated is in itself a very natural thing. It is impossible to build a system that stays intuitive from start to finish. That is why, even when you build step by step, you need to keep improving the system's structure and framework along the way. Rather than trying to start with a perfect structure, it is better to tidy up the structure again whenever the system starts to feel complicated. This ties into software development methodology, which we pick up again in [Chapter 14](chapter14.md). For now, it is best to design while keeping the six principles below.
+
+### Six principles that prevent complicatedness
 
 Turn these patterns around and you get the principles a system needs to keep from becoming complicated. The AI agent we build in this booklet is designed to follow them.
 
-1. **Single source of truth.** Every piece of information has exactly one original. Everything else is a copy that can be rebuilt from it.
-2. **One write path.** There is only one way to change memory, and that path can be reviewed.
-3. **Visible failure.** Every job records when it last succeeded. Silence counts as failure.
-4. **Record every action.** If you can't see what happened, you can't fix it.
-5. **Least privilege.** Each module has only the permissions it needs for its job, and those permissions are defined in one place.
-6. **Explicit limits.** Limits on size, cost, and time are set from the start, not discovered after something goes wrong.
+1. **One criterion for splitting.** Modules at the same level are split by a single criterion. When something doesn't fit the criterion, don't squeeze it into some module; put a module in front that converts it to fit, or set the criterion again.
+2. **One job, one module.** Keep only one module for each job. Before building a new feature, first check whether a module already does that job.
+3. **One-way dependencies.** Dependencies flow in one direction only. When two modules need each other, move what they both need into a separate module.
+4. **Requests through the interface.** A job owned by another module is always requested through that module's interface. Don't build shortcuts that skip the module.
+5. **One source, one managing module.** Information and decisions that several modules share are owned by one module. The other modules exchange information with it according to a set agreement.
+6. **Interfaces that report state.** A module reports its own state along with its results. Silence counts as a problem too.

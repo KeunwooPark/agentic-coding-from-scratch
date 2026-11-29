@@ -1,0 +1,44 @@
+% Chapter 3 (Ambiguity): summary modules split by two criteria (topic and
+% format) versus one criterion (topic), with a video-to-text module in front.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=26mm, minimum height=7mm, font=\figtext\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=20mm, minimum height=6mm,
+                font=\figsmall, align=center},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    q/.style={font=\figtext\bfseries, fill=white, inner sep=0.6pt},
+    amb/.style={->, draw=ink, dashed},
+  ]
+  % ---- before: two criteria mixed ----
+  \node[ttl] at (-11, 12) {\tr{처음: 두 기준이 섞인 분할}{Before: a split mixing two criteria}};
+  \node[sub] at (-11, 7.5) {\tr{하나는 주제로, 하나는 형식으로 나눴다}{one module is split by topic, the other by format}};
+
+  \node[dat] (a1) at (0, 0) {\tr{경제 기사}{economy article}};
+  \node[dat] (a2) at (0, -11) {\tr{경제 영상}{economy video}};
+  \node[mod] (m1) at (64, 0) {\tr{경제 기사 요약}{Economy article\\summary}};
+  \node[mod] (m2) at (64, -11) {\tr{영상 요약}{Video summary}};
+
+  \draw[arr] (a1) -- (m1);
+  \draw[amb] (a2.east) -- node[q, pos=0.45] {?} (m1.west);
+  \draw[amb] (a2.east) -- node[q, pos=0.45] {?} (m2.west);
+
+  % divider
+  \draw[soft] (-11, -20) -- (79, -20);
+
+  % ---- after: one criterion (topic) ----
+  \node[ttl] at (-11, -26) {\tr{개선: 주제 하나로 나눈 분할}{After: a split by topic only}};
+  \node[sub] at (-11, -30.5) {\tr{영상은 먼저 텍스트로 바꾼다}{videos are turned into text first}};
+
+  \node[dat] (b1) at (0, -38) {\tr{경제 기사}{economy article}};
+  \node[dat] (b2) at (0, -49) {\tr{경제 영상}{economy video}};
+  \node[mod, minimum width=22mm] (cv) at (31, -49) {\tr{영상을 텍스트로\\변환}{Video to text}};
+  \node[mod] (s1) at (64, -43.5) {\tr{경제 뉴스 요약}{Economy news\\summary}};
+
+  \draw[arr] (b1.east) -- (s1.west);
+  \draw[arr] (b2) -- (cv);
+  \draw[arr] (cv.east) -- (s1.west);
+\end{tikzpicture}
+\end{fig}\end{document}

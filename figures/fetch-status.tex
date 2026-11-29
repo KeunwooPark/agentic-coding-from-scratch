@@ -1,0 +1,39 @@
+% Chapter 3 (Transparency): the fetch module silently passes empty bodies vs.
+% reporting its status to a status-check module that warns in the report.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=26mm, minimum height=7mm, font=\figtext\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=20mm, minimum height=6mm,
+                font=\figsmall, align=center},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    q/.style={font=\figtext\bfseries, fill=white, inner sep=0.6pt},
+    amb/.style={->, draw=ink, dashed},
+    tag/.style={font=\figtiny, text=mid},
+  ]
+  \node[ttl] at (-11, 12) {\tr{처음: 조용히 멈춘 수집}{Before: fetching that stopped silently}};
+  \node[sub] at (-11, 7.5) {\tr{오류 없이 빈 본문을 넘긴다}{empty bodies are passed on without an error}};
+  \node[mod] (f) at (0, 0) {\tr{콘텐츠 수집}{Fetch}};
+  \node[mod] (s) at (33, 0) {\tr{콘텐츠 요약}{Summarize}};
+  \node[dat] (r) at (66, 0) {\tr{리포트}{report}};
+  \draw[arr, dashed] (f) -- (s);
+  \node[tag, font=\figtiny\bfseries] at (16.5, -5.5) {\tr{빈 본문}{empty body}};
+  \draw[arr] (s) -- (r);
+  \node[tag, below=1mm of r] {\tr{기사가 조금 줄었을 뿐이다}{it just has fewer articles}};
+
+  \draw[soft] (-11, -13) -- (79, -13);
+
+  \node[ttl] at (-11, -19) {\tr{개선: 상태까지 알리는 수집 모듈}{After: a fetch module that reports its state}};
+  \node[sub] at (-11, -23.5) {\tr{상태 점검 모듈이 상태를 모아 리포트에 경고를 붙인다}{a status check module collects it and warns in the report}};
+  \node[mod] (f2) at (0, -31) {\tr{콘텐츠 수집}{Fetch}};
+  \node[mod] (s2) at (33, -31) {\tr{콘텐츠 요약}{Summarize}};
+  \node[dat, font=\figsmall\bfseries] (r2) at (66, -31) {\tr{리포트 + 경고}{report + warning}};
+  \node[mod] (ck) at (33, -43) {\tr{상태 점검}{Status check}};
+  \draw[arr] (f2) -- (s2);
+  \draw[arr] (s2) -- (r2);
+  \draw[arr] (f2.south) |- node[tag, pos=0.75, above=0.3mm] {\tr{상태}{status}} (ck.west);
+  \draw[arr] (ck.east) -| (r2.south);
+\end{tikzpicture}
+\end{fig}\end{document}

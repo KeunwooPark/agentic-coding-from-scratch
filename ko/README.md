@@ -51,7 +51,8 @@ AI 관련 커뮤니티에 들어가 보면 질문하는 사람은 많은데, 대
 11. [CI/CD](chapter11.md)
 12. [웹/앱 애플리케이션](chapter12.md)
 13. [보안](chapter13.md)
-14. [다음은 무엇일까?](chapter14.md)
+14. [개발 방법론](chapter14.md)
+15. [다음은 무엇일까?](chapter15.md)
 
 ## 저자
 

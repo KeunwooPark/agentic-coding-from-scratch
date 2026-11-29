@@ -1,0 +1,46 @@
+% Chapter 3 (Mismatch): each module judges "already processed" from its own
+% list vs. one article-status module, the only one that keeps the status store.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=26mm, minimum height=7mm, font=\figtext\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=20mm, minimum height=6mm,
+                font=\figsmall, align=center},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    q/.style={font=\figtext\bfseries, fill=white, inner sep=0.6pt},
+    amb/.style={->, draw=ink, dashed},
+    tag/.style={font=\figtiny, text=mid},
+  ]
+  \node[ttl] at (-11, 12) {\tr{처음: 모듈별 개별 소스 및 판단}{Before: a separate source and decision per module}};
+  \node[sub] at (-11, 7.5) {\tr{모듈마다 자기 목록을 보고 처리 여부를 판단한다}{each module checks its own list to decide}};
+  \node[mod] (f) at (0, 0) {\tr{콘텐츠 수집}{Fetch}};
+  \node[mod] (s) at (33, 0) {\tr{콘텐츠 요약}{Summarize}};
+  \node[mod] (d) at (66, 0) {\tr{리포트 전달}{Deliver}};
+  \draw[arr] (f) -- (s);
+  \draw[arr] (s) -- (d);
+  \node[dat] (fl) at (0, -11) {\tr{가져온 기사}{fetched articles}};
+  \node[dat] (sl) at (33, -11) {\tr{요약한 기사}{summarized articles}};
+  \node[dat] (dl) at (66, -11) {\tr{보낸 기사}{sent articles}};
+  \draw[arr] (f) -- (fl);
+  \draw[arr] (s) -- (sl);
+  \draw[arr] (d) -- (dl);
+
+  \draw[soft] (-11, -20) -- (79, -20);
+
+  \node[ttl] at (-11, -26) {\tr{개선: 하나의 소스를 하나의 모듈이 관리}{After: one module managing one source}};
+  \node[sub] at (-11, -30.5) {\tr{모든 모듈이 같은 약속에 따라 상태를 알린다}{every module reports status by the same agreement}};
+  \node[mod] (f2) at (0, -38) {\tr{콘텐츠 수집}{Fetch}};
+  \node[mod] (s2) at (33, -38) {\tr{콘텐츠 요약}{Summarize}};
+  \node[mod] (d2) at (66, -38) {\tr{리포트 전달}{Deliver}};
+  \draw[arr] (f2) -- (s2);
+  \draw[arr] (s2) -- (d2);
+  \node[mod, minimum width=90mm] (st) at (33, -51) {\tr{기사 상태 관리}{Article status}};
+  \foreach \m in {f2, s2, d2}
+    \draw[arr] (\m.south) -- (\m.south |- st.north);
+  \node[dat, minimum width=40mm] (db) at (33, -63)
+    {\tr{기사 상태 저장소}{article status store}\\{\figtiny \tr{수집됨 $\rightarrow$ 요약됨 $\rightarrow$ 보냄}{fetched $\rightarrow$ summarized $\rightarrow$ sent}}};
+  \draw[arr] (st) -- (db);
+\end{tikzpicture}
+\end{fig}\end{document}
