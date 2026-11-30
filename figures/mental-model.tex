@@ -1,0 +1,34 @@
+% Chapter 4 (Mental model): one request, two different mental models of where
+% keywords are stored.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=17mm, minimum height=10mm, font=\figtext\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=21mm, minimum height=6mm,
+                font=\figsmall, align=center},
+    req/.style={draw=ink, rounded corners=1mm, font=\figsmall, inner sep=2mm},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+  ]
+  \node[req] (rq) at (36, 12) {\tr{요청: 키워드를 저장하는 기능 추가해 줘}{Request: add a feature that saves keywords}};
+
+  % engineer
+  \node[ttl] at (-11, 0) {\tr{엔지니어의 멘탈 모델}{Engineer's mental model}};
+  \node[sub] at (-11, -4.5) {\tr{주제마다 다른 파일에 저장한다}{each topic has its own file}};
+  \node[mod] (m1) at (-2, -20) {\tr{키워드\\저장}{Keyword\\storage}};
+  \node[dat] (f1) at (23, -12) {\tr{경제 키워드}{economy keywords}};
+  \node[dat] (f2) at (23, -20) {\tr{기술 키워드}{tech keywords}};
+  \node[dat] (f3) at (23, -28) {\tr{문화 키워드}{culture keywords}};
+  \foreach \f in {f1, f2, f3} \draw[arr] (m1.east) -- (\f.west);
+
+  \draw[soft, dashed] (36.5, 3) -- (36.5, -32);
+
+  % agent
+  \node[ttl] at (39, 0) {\tr{에이전트의 멘탈 모델}{Agent's mental model}};
+  \node[sub] at (39, -4.5) {\tr{하나의 파일에 모두 저장한다}{one file holds everything}};
+  \node[mod] (m2) at (48, -20) {\tr{키워드\\저장}{Keyword\\storage}};
+  \node[dat] (g1) at (73, -20) {\tr{모든 키워드}{all keywords}};
+  \draw[arr] (m2) -- (g1);
+\end{tikzpicture}
+\end{fig}\end{document}

@@ -1,0 +1,24 @@
+% Chapter 4 (Code is the original): the two mental models can only be compared
+% through the code.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=20mm, minimum height=10mm, font=\figtext\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=24mm, minimum height=10mm,
+                font=\figsmall, align=center},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    tag/.style={font=\figtiny, text=mid, fill=white, inner sep=1pt},
+    amb/.style={<->, draw=mid, dashed},
+  ]
+  \node[ttl] at (-11, 15) {\tr{두 멘탈 모델을 비교하는 기준인 코드}{Code as the reference for both mental models}};
+  \node[sub] at (-11, 10.5) {\tr{두 멘탈 모델은 코드를 기준으로만 비교할 수 있다}{the two mental models can only be compared through the code}};
+  \node[dat] (e) at (1, 0) {\tr{엔지니어의\\멘탈 모델}{engineer's\\mental model}};
+  \node[mod] (c) at (36, 0) {\tr{코드}{Code}};
+  \node[dat] (a) at (71, 0) {\tr{에이전트의\\멘탈 모델}{agent's\\mental model}};
+  \draw[<->, draw=ink] (e) -- (c);
+  \draw[<->, draw=ink] (a) -- (c);
+  \draw[amb] (e.south) to[out=-30, in=-150] node[tag, pos=0.5] {\tr{직접 비교할 수는 없다}{they cannot be compared directly}} (a.south);
+\end{tikzpicture}
+\end{fig}\end{document}
