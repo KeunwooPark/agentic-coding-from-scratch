@@ -90,7 +90,7 @@ The cause of the problem is that modules have no way to report their own state. 
 
 ## How to deal with complicatedness
 
-We have talked about complicatedness as a problem, but a system becoming complicated is in itself a very natural thing. It is impossible to build a system that stays intuitive from start to finish. That is why, even when you build step by step, you need to keep improving the system's structure and framework along the way. Rather than trying to start with a perfect structure, it is better to tidy up the structure again whenever the system starts to feel complicated. This ties into software development methodology, which we pick up again in [Chapter 14](chapter14.md). For now, it is best to design while keeping the six principles below.
+We have talked about complicatedness as a problem, but a system becoming complicated is in itself a very natural thing. It is impossible to build a system that stays intuitive from start to finish. That is why, even when you build step by step, you need to keep improving the system's structure and framework along the way. Rather than trying to start with a perfect structure, it is better to tidy up the structure again whenever the system starts to feel complicated. This ties into software development methodology, which we pick up again in [Chapter 13](chapter13.md). For now, it is best to design while keeping the six principles below.
 
 ### Six principles that prevent complicatedness
 

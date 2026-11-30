@@ -1,3 +1,3 @@
-# Chapter 11: CI/CD
+# Chapter 11: Web/App Applications
 
 *This chapter is being written.*

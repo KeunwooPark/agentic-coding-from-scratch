@@ -1,3 +1,3 @@
-# Chapter 6: Agentic Systems
+# Chapter 6: Debugging
 
 *This chapter is being written.*

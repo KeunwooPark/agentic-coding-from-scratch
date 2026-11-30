@@ -1,3 +1,3 @@
-# Chapter 10: 배포
+# Chapter 10: CI/CD
 
 *작성 중인 장이다.*

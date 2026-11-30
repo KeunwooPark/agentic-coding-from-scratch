@@ -1,3 +1,3 @@
-# Chapter 9: Version Control
+# Chapter 9: Deploy
 
 *This chapter is being written.*
