@@ -43,7 +43,7 @@ AI 관련 커뮤니티에 들어가 보면 질문하는 사람은 많은데, 대
 3. [복잡성과 난해함](chapter3.md)
 4. [코딩과 에이전틱 코딩](chapter4.md)
 5. [LLM과 에이전트 시스템](chapter5.md)
-6. [디버깅](chapter6.md)
+6. [디버깅과 문서화](chapter6.md)
 7. [테스트](chapter7.md)
 8. [버전 관리](chapter8.md)
 9. [배포](chapter9.md)

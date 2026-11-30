@@ -43,7 +43,7 @@ On the other hand, if your goal is to build only what you need for yourself and 
 3. [Complexity and Complicatedness](chapter3.md)
 4. [Coding and Agentic Coding](chapter4.md)
 5. [LLMs and Agent Systems](chapter5.md)
-6. [Debugging](chapter6.md)
+6. [Debugging and Documentation](chapter6.md)
 7. [Testing](chapter7.md)
 8. [Version Control](chapter8.md)
 9. [Deploy](chapter9.md)

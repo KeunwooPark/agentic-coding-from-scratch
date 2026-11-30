@@ -1,0 +1,27 @@
+% Chapter 6: finding bugs through documentation. The agent writes a document
+% from the code, the engineer compares it with their mental model.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=24mm, minimum height=10mm, font=\figtext\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=24mm, minimum height=10mm,
+                font=\figsmall, align=center},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    tag/.style={font=\figtiny, text=mid, align=center},
+  ]
+  \node[ttl] at (-11, 16) {\tr{문서로 버그를 찾는 반복 과정}{The loop of finding bugs through documents}};
+  \node[sub] at (-11, 11.5) {\tr{문서를 읽으며 멘탈 모델과 코드의 불일치를 찾는다}{reading the document reveals gaps between the mental model and the code}};
+
+  \node[mod] (code) at (1, 0) {\tr{코드}{Code}};
+  \node[dat] (doc) at (71, 0) {\tr{문서}{document}};
+  \node[dat] (mm) at (71, -24) {\tr{엔지니어의\\멘탈 모델}{engineer's\\mental model}};
+  \node[dat] (gap) at (1, -24) {\tr{발견한 불일치}{a gap found}};
+
+  \draw[arr] (code) -- node[tag, above] {\tr{에이전트가 코드를 읽고 문서를 쓴다}{the agent reads the code and writes the document}} (doc);
+  \draw[arr] (doc) -- node[tag, left] {\tr{엔지니어가 문서를 읽는다}{the engineer reads the document}} (mm);
+  \draw[arr] (mm) -- node[tag, below] {\tr{멘탈 모델과 문서를 비교한다}{the engineer compares it with the mental model}} (gap);
+  \draw[arr] (gap) -- node[tag, right] {\tr{에이전트에게 수정을 지시한다}{the engineer tells the agent to fix it}} (code);
+\end{tikzpicture}
+\end{fig}\end{document}

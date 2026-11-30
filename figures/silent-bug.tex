@@ -1,0 +1,38 @@
+% Chapter 6: a loud error (program stops, gets fixed) versus a silent bug
+% (software drifts away from the intent while it keeps running).
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    tag/.style={font=\figtiny, text=mid},
+    lbl/.style={font=\figtiny, text=ink},
+    intent/.style={draw=mid, dashed},
+    soft2/.style={draw=ink, line width=1pt},
+  ]
+  % ---- loud error ----
+  \node[ttl] at (-11, 22) {\tr{스스로 드러나는 에러}{An error that shows itself}};
+  \node[sub] at (-11, 17.5) {\tr{프로그램이 멈추고, 에러 메시지가 문제의 위치를 알려 준다}{the program stops, and the error message points to the problem}};
+  \draw[intent] (-6, 4) -- (78, 4);
+  \draw[soft2] (-6, 4) -- (30, 4) -- (36, 9);
+  \draw[soft2] (33.5, 6.5) -- (38.5, 11.5) (33.5, 11.5) -- (38.5, 6.5);
+  \draw[soft2] (44, 4) -- (78, 4);
+  \node[lbl, anchor=west] at (40, 10.5) {\tr{프로그램이 멈춘다}{the program stops}};
+  \node[lbl, anchor=north] at (61, 3) {\tr{고친 뒤의 소프트웨어}{the software after the fix}};
+  \node[lbl, anchor=north west] at (-6, 3) {\tr{나의 의도와 소프트웨어}{my intent and the software}};
+  \draw[arr] (-8, -3) -- (82, -3) node[tag, anchor=north east, yshift=-0.5mm] {\tr{시간}{time}};
+
+  \draw[soft] (-11, -9) -- (83, -9);
+
+  % ---- silent bug ----
+  \node[ttl] at (-11, -14) {\tr{조용히 생기는 버그}{A bug that grows quietly}};
+  \node[sub] at (-11, -18.5) {\tr{프로그램은 잘 동작하지만, 나의 의도에서 조금씩 멀어진다}{the program runs fine, but drifts away from my intent}};
+  \draw[intent] (-6, -40) -- (68, -40);
+  \draw[soft2] (-6, -40) .. controls (25, -40) and (45, -36) .. (68, -26);
+  \node[lbl, anchor=north west] at (-6, -41) {\tr{나의 의도}{my intent}};
+  \node[lbl, anchor=south east] at (56, -31) {\tr{실제 소프트웨어}{the actual software}};
+  \draw[<->, draw=mid] (70, -40) -- (70, -26);
+  \node[tag, anchor=west, align=left] at (71, -33) {\tr{아무도\\모르는\\불일치}{a gap\\nobody\\sees}};
+  \draw[arr] (-8, -47) -- (82, -47) node[tag, anchor=north east, yshift=-0.5mm] {\tr{시간}{time}};
+\end{tikzpicture}
+\end{fig}\end{document}

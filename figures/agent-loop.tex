@@ -1,0 +1,27 @@
+% Chapter 5 (Agent system): the tool-use loop. The LLM asks for a tool in
+% text, harness code runs it and feeds the result back.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=16mm, minimum height=10mm, font=\figtext\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=18mm, minimum height=8mm,
+                font=\figsmall, align=center},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    tag/.style={font=\figtiny, text=mid, align=center},
+  ]
+  \node[ttl] at (-11, 24) {\tr{도구를 사용하는 에이전트의 반복 과정}{The loop of an agent using tools}};
+  \node[sub] at (-11, 19.5) {\tr{과업이 끝날 때까지 요청과 실행이 반복된다}{requests and runs repeat until the task is done}};
+
+  \node[dat] (task) at (-2, 0) {\tr{과업}{task}};
+  \node[mod] (llm) at (24, 0) {LLM};
+  \node[mod, minimum width=24mm] (code) at (68, 0) {\tr{하네스의 코드}{Harness code}};
+  \node[dat, minimum width=30mm] (tools) at (68, -17) {\tr{도구: 파일, 터미널, 웹}{tools: files, terminal, web}};
+
+  \draw[arr] (task) -- (llm);
+  \draw[arr] (llm.north east) to[out=25, in=155] node[tag, above] {\tr{LLM이 도구 사용을 텍스트로 요청한다}{the LLM asks for a tool in text}} (code.north west);
+  \draw[arr] (code.south west) to[out=-155, in=-25] node[tag, below] {\tr{코드가 실행 결과를 입력에 넣는다}{the code puts the result into the input}} (llm.south east);
+  \draw[<->, draw=ink] (code) -- (tools);
+\end{tikzpicture}
+\end{fig}\end{document}
