@@ -1,0 +1,51 @@
+% Chapter 5 (Harness): a skill's name and description are always in the input;
+% its full instructions are added only when a request matches.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    item/.style={draw=mid, rounded corners=1mm, minimum width=27mm, minimum height=6mm,
+                 font=\figsmall, align=center},
+    inp/.style={draw=ink, minimum width=40mm, minimum height=6mm, font=\figsmall, align=center},
+    add/.style={inp, fill=lite},
+    box/.style={draw=mid, dashed, rounded corners=2mm},
+    hd/.style={font=\figsmall\bfseries},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+  ]
+  % ---- usually ----
+  \node[ttl] at (-11, 14) {\tr{평소: 이름과 설명만 들어간 입력}{Usually: an input with only the name and description}};
+  \node[sub] at (-11, 9.5) {\tr{에이전트는 각 스킬의 이름과 한 줄 설명만 알고 있다}{the agent knows only each skill's name and one-line description}};
+
+  \node[hd] at (4, 3) {\tr{기사 요약 스킬}{Article summary skill}};
+  \node[item] (n1) at (4, -3) {\tr{이름과 설명}{name and description}};
+  \node[item] (i1) at (4, -10.5) {\tr{지시문 파일}{instructions file}};
+  \node[item] (s1) at (4, -18) {\tr{스크립트}{script}};
+  \draw[box] (-11, 6) rectangle (19, -22);
+
+  \node[hd] at (61, 3) {\tr{LLM에 들어가는 입력}{Input to the LLM}};
+  \node[inp] (p1) at (61, -3) {\tr{시스템 프롬프트}{system prompt}};
+  \node[add] (k1) at (61, -9) {\tr{스킬의 이름과 설명}{skill names and descriptions}};
+  \node[inp] (u1) at (61, -15) {\tr{사용자 입력}{user input}};
+  \draw[arr] (n1.east) -- (k1.west);
+
+  \draw[soft] (-11, -27) -- (83, -27);
+
+  % ---- when a request matches ----
+  \node[ttl] at (-11, -33) {\tr{요청이 맞을 때: 지시문 전체가 더해진 입력}{When a request matches: an input with the full instructions}};
+  \node[sub] at (-11, -37.5) {\tr{요청이 스킬 설명과 맞으면 에이전트가 지시문 전체를 읽어 입력에 더한다}{the agent reads the full instructions and adds them to the input}};
+
+  \node[hd] at (4, -44) {\tr{기사 요약 스킬}{Article summary skill}};
+  \node[item] (n2) at (4, -50) {\tr{이름과 설명}{name and description}};
+  \node[item] (i2) at (4, -57.5) {\tr{지시문 파일}{instructions file}};
+  \node[item] (s2) at (4, -65) {\tr{스크립트}{script}};
+  \draw[box] (-11, -41) rectangle (19, -69);
+
+  \node[hd] at (61, -44) {\tr{LLM에 들어가는 입력}{Input to the LLM}};
+  \node[inp] (p2) at (61, -50) {\tr{시스템 프롬프트}{system prompt}};
+  \node[add] (k2) at (61, -56) {\tr{스킬의 이름과 설명}{skill names and descriptions}};
+  \node[add] (f2) at (61, -62) {\tr{기사 요약 지시문 전체}{full summary instructions}};
+  \node[inp] (u2) at (61, -68) {\tr{사용자 입력: 이 기사를 요약해 줘}{user input: summarize this article}};
+  \draw[arr] (n2.east) -- (k2.west);
+  \draw[arr] (i2.east) -- (f2.west);
+\end{tikzpicture}
+\end{fig}\end{document}

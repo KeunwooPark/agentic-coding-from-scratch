@@ -1,0 +1,31 @@
+% Chapter 5 (LLM): an LLM gives each possible continuation a probability and
+% picks one of them.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=14mm, minimum height=9mm, font=\figtext\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=26mm, minimum height=9mm,
+                font=\figsmall, align=center},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    opt/.style={font=\figsmall, anchor=west},
+    pct/.style={font=\figsmall, anchor=west},
+    tag/.style={font=\figtiny, text=mid, anchor=west},
+  ]
+  \node[ttl] at (-11, 14) {\tr{다음에 올 말을 확률로 예측하는 LLM}{An LLM predicting what comes next}};
+  \node[sub] at (-11, 9.5) {\tr{LLM은 다음에 올 수 있는 말마다 확률을 매기고, 그중 하나를 고른다}{the LLM gives each possible next phrase a probability and picks one}};
+
+  \node[dat] (in) at (2, -6) {\tr{대한민국의 수도는?}{What is the capital\\of South Korea?}};
+  \node[mod] (llm) at (29, -6) {LLM};
+  \draw[arr] (in) -- (llm);
+
+  \foreach \y/\ko/\en/\p in {0/서울입니다./It's Seoul./70, -6/서울/Seoul/25, -12/부산입니다./It's Busan./1} {
+    \draw[arr] (llm.east) -- (41, \y);
+    \node[opt] at (41.5, \y) {\tr{\ko}{\en}};
+    \fill[lite, draw=ink] (60, \y-1.8) rectangle ++(\p*0.2, 3.6);
+    \node[pct] at (60+\p*0.2+0.8, \y) {\p\%};
+  }
+  \node[tag] at (-11, -19) {\tr{확률은 설명을 위한 예시다.}{The probabilities are only an illustration.}};
+\end{tikzpicture}
+\end{fig}\end{document}
