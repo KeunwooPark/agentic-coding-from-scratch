@@ -28,9 +28,9 @@
 
   % ---- agile ----
   \node[ttl] at (-11, -27.5) {\tr{애자일 방법론}{Agile}};
-  \node[cyc] (a1) at (1, -40) {{\figsmall\bfseries \tr{반복 1}{Cycle 1}}\\[0.5mm]\tr{계획, 구현, 배포}{plan, build, deploy}};
-  \node[cyc] (a2) at (36, -40) {{\figsmall\bfseries \tr{반복 2}{Cycle 2}}\\[0.5mm]\tr{계획, 구현, 배포}{plan, build, deploy}};
-  \node[cyc] (a3) at (71, -40) {{\figsmall\bfseries \tr{반복 3}{Cycle 3}}\\[0.5mm]\tr{계획, 구현, 배포}{plan, build, deploy}};
+  \node[cyc] (a1) at (1, -40) {{\figsmall\bfseries \tr{반복 1}{Iteration 1}}\\[0.5mm]\tr{계획, 구현, 배포}{plan, build, deploy}};
+  \node[cyc] (a2) at (36, -40) {{\figsmall\bfseries \tr{반복 2}{Iteration 2}}\\[0.5mm]\tr{계획, 구현, 배포}{plan, build, deploy}};
+  \node[cyc] (a3) at (71, -40) {{\figsmall\bfseries \tr{반복 3}{Iteration 3}}\\[0.5mm]\tr{계획, 구현, 배포}{plan, build, deploy}};
   \draw[arr] (a1) -- node[above, font=\figtiny, text=mid] {\tr{피드백}{feedback}} (a2);
   \draw[arr] (a2) -- node[above, font=\figtiny, text=mid] {\tr{피드백}{feedback}} (a3);
 \end{tikzpicture}

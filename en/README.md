@@ -46,7 +46,7 @@ On the other hand, if your goal is to build only what you need for yourself and 
 6. [Debugging and Documentation](chapter6.md)
 7. [Testing](chapter7.md)
 8. [Version Control](chapter8.md)
-9. [Deploy](chapter9.md)
+9. [Deployment](chapter9.md)
 10. [CI/CD](chapter10.md)
 11. [Web/App Applications](chapter11.md)
 12. [Security](chapter12.md)
@@ -56,3 +56,5 @@ On the other hand, if your goal is to build only what you need for yourself and 
 ## Author
 
 - [Keunwoo Park](https://kwpark.io/): studied mechanical engineering and computer science, and studied Human-Computer Interaction (HCI) in graduate school. Still thinks the world is short on good software. Email: [keunwoopark.524@gmail.com](mailto:keunwoopark.524@gmail.com).
+
+For reference, this booklet was written together with Claude.

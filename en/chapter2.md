@@ -14,11 +14,9 @@ Abstraction means hiding a module's details. When we drive, we use "the brake." 
 
 What to hide and what to expose should depend on how the module will be used. Here is an example. Bob and Alice both keep a diary every day. Bob writes in whichever notebook is at hand, without sorting them by year or month. Alice keeps a separate notebook for each year and month. When they want to find out what happened on a particular day, Alice simply opens the notebook for that date. Bob has to remember roughly which notebook was used when, or else go through every one of them. They both keep the same kind of diary, but only Alice's way fits the job of finding entries by date.
 
-AI agents have a similar case. Say an AI agent has a "diary" feature that records information about you. If the module behind this feature is well abstracted, it will offer a way to fetch the entries for a given date. If it isn't, and the only option is to fetch every entry at once, the agent has to go through all the entries one by one to find the one it wants. It wastes tokens reading everything it doesn't need.
+AI agents have a similar case. Say an AI agent has a "diary" feature that records information about you. If the module behind this feature is well abstracted, it will offer a way to fetch the entries for a given date. If it isn't, and the only option is to fetch every entry at once, the agent has to go through all the entries one by one to find the one it wants. It wastes tokens reading everything it doesn't need. So how you abstract a module depends on how the system will be used, and a poor abstraction can make the system work inefficiently.
 
-So how you abstract a module depends on how the system will be used, and a poor abstraction can make the system work inefficiently.
-
-Sometimes an abstraction leaks. This happens when you have to know the hidden details to use a module properly. Take the brake again. In a car without ABS (anti-lock brakes), slamming the brake on an icy road locks the wheels and the car skids. So the driver has to press the brake in short bursts. The promise "press it and the car stops" is no longer enough; the driver also has to know how the wheels lock. Here the brake abstraction leaks. The more an abstraction leaks, the more its users have to know, and the less it helps.
+Sometimes an abstraction leaks. This happens when you have to know the hidden details to use a module properly. Take the brake again. In a car without ABS (anti-lock brakes), slamming the brake on an icy road locks the wheels and the car skids. To avoid skidding, the driver has to press the brake in short bursts. Understanding this takes the concepts of static and kinetic friction. In other words, knowing that "pressing the brake stops the car" is no longer enough; the driver also has to know how a brake stops a car, and about friction. Here the "brake" abstraction leaks. The more leaky abstractions there are, the more their users have to know, and the less abstraction helps.
 
 ## Interface
 
@@ -42,6 +40,6 @@ Here is how the three ideas apply to this system.
 
 ## Agentic coding and modules
 
-Thinking in modules matters even more when you work with an AI. In agentic coding, it is tempting to describe the whole system and ask for it in a single request. But that causes two problems.
+Thinking in modules matters even more when you work with an AI, because in agentic coding you end up describing the whole system and asking for it in a single request. That causes two problems.
 
-First, the AI may build the whole system without splitting it into enough modules. Second, when you want to change a system made from a simple prompt, it is very hard to give follow-up instructions, because you have no idea how the agent split the system into modules. If you keep adding requirements in this state, the system keeps growing while you understand less and less of how it works. The system becomes complicated. Chapter 3 looks at why systems so easily become complicated in agentic coding.
+First, the AI may build the whole system without splitting it into enough modules. Second, when you want to change a system made from a simple prompt, it is very hard for the engineer to give follow-up instructions, because the engineer has no idea how the agent split the system into modules. If you keep adding requirements in this state, the system keeps growing while nobody understands how it actually works. The system becomes complicated. Chapter 3 looks at why systems so easily become complicated in agentic coding.

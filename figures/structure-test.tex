@@ -16,13 +16,13 @@
     tag/.style={font=\figtiny, text=mid},
   ]
   % ---- behaviour tests only ----
-  \node[ttl] at (-11, 8.5) {\tr{동작 테스트만 있을 때}{Behaviour tests only}};
+  \node[ttl] at (-11, 8.5) {\tr{동작 테스트만 있을 때}{Behavior tests only}};
   \node[mod] (km) at (2, 0) {\tr{키워드 관리}{Keyword manager}};
   \node[mod] (ln) at (2, -11) {\tr{관심사 자동 학습}{Interest learning}};
   \node[dat] (cf) at (38, -5.5) {\tr{설정 파일}{settings file}};
   \draw[arr] (km.east) -- (cf.west);
   \draw[amb] (ln.east) -- (cf.west);
-  \node[pass] (p1) at (68, -5.5) {\tr{동작 테스트: 통과}{behaviour tests: pass}};
+  \node[pass] (p1) at (68, -5.5) {\tr{동작 테스트: 통과}{behavior tests: pass}};
 
   \draw[soft] (-11, -21.5) -- (83, -21.5);
 
@@ -34,7 +34,7 @@
   \draw[arr] (km2.east) -- (cf2.west);
   \draw[amb] (ln2.east) -- coordinate[pos=0.5] (x) (cf2.west);
   \draw[ink, line width=1pt] ($(x)+(-1.6,-1.6)$) -- ($(x)+(1.6,1.6)$) ($(x)+(-1.6,1.6)$) -- ($(x)+(1.6,-1.6)$);
-  \node[pass] (p2) at (68, -38) {\tr{동작 테스트: 통과}{behaviour tests: pass}};
+  \node[pass] (p2) at (68, -38) {\tr{동작 테스트: 통과}{behavior tests: pass}};
   \node[fail] (f2) at (68, -49) {\tr{구조 테스트: 실패}{structure test: fail}};
   \node[tag, anchor=west] at (-11, -57) {\tr{규칙: 키워드 관리 모듈만 설정 파일을 읽고 쓸 수 있다.}{Rule: only the keyword manager may read or write the settings file.}};
 \end{tikzpicture}
