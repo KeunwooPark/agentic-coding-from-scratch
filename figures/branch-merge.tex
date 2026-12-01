@@ -1,0 +1,37 @@
+% Chapter 8: work happens on branches off main; a branch whose tests pass is
+% merged, and one that fails is thrown away without touching main.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    cmt/.style={circle, draw=ink, line width=0.8pt, fill=lite, minimum size=4.5mm, inner sep=0pt},
+    wrk/.style={circle, draw=ink, line width=0.8pt, fill=white, minimum size=4.5mm, inner sep=0pt},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    lbl/.style={font=\figsmall},
+    tag/.style={font=\figtiny, text=mid},
+  ]
+  \node[ttl] at (-11, 26) {\tr{브랜치에서 하는 작업과 병합}{Working on branches and merging}};
+  \node[sub] at (-11, 21.5) {\tr{main 브랜치는 그대로 두고, 별도의 브랜치에서 작업한다}{main stays as it is while work happens on separate branches}};
+
+  % main
+  \draw[ink, line width=0.8pt] (-8, 0) -- (80, 0);
+  \node[cmt] (m1) at (6, 0) {};
+  \node[cmt] (m2) at (22, 0) {};
+  \node[cmt] (m3) at (66, 0) {};
+  \node[lbl, anchor=south west] at (-11, 2.5) {\tr{main 브랜치}{main branch}};
+
+  % merged branch
+  \node[wrk] (a1) at (36, 11) {};
+  \node[wrk] (a2) at (52, 11) {};
+  \draw[ink] (m2) to[out=40, in=180] (a1) (a1) -- (a2);
+  \draw[arr] (a2) to[out=0, in=140] (m3);
+  \node[lbl, anchor=south] at (44, 14) {\tr{작업 브랜치: 테스트를 통과한 변경}{work branch: a change that passes the tests}};
+  \node[tag, anchor=north] at (66, -3.5) {\tr{main에 병합}{merged into main}};
+
+  % discarded branch
+  \node[wrk] (b1) at (36, -11) {};
+  \draw[ink] (m2) to[out=-40, in=180] (b1) (b1) -- (45, -11);
+  \draw[ink, line width=1pt] (45.4, -12.6) -- (48.6, -9.4) (45.4, -9.4) -- (48.6, -12.6);
+  \node[lbl, anchor=north] at (42, -15) {\tr{작업 브랜치: 테스트에 실패해서 버린 변경}{work branch: a change dropped after failing the tests}};
+\end{tikzpicture}
+\end{fig}\end{document}

@@ -1,0 +1,27 @@
+% Chapter 8: commits pile up into a history; the commit where a problem began
+% can be found, and the project can be put back to the state before it.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    cmt/.style={circle, draw=ink, line width=0.8pt, fill=lite, minimum size=4.5mm, inner sep=0pt},
+    bad/.style={circle, draw=ink, line width=1.2pt, fill=soft, minimum size=4.5mm, inner sep=0pt},
+    lbl/.style={font=\figsmall, align=center, text width=25mm, anchor=north},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    tag/.style={font=\figtiny, text=mid},
+  ]
+  \node[ttl] at (-11, 23) {\tr{커밋으로 남는 변경 이력}{A history made of commits}};
+  \node[sub] at (-11, 18.5) {\tr{커밋마다 무엇이 왜 바뀌었는지가 기록된다}{each commit records what changed and why}};
+
+  \draw[arr] (-8, 0) -- (82, 0) node[tag, anchor=north east, yshift=-0.5mm] {\tr{시간}{time}};
+  \node[cmt] (c1) at (8, 0) {};
+  \node[cmt] (c2) at (36, 0) {};
+  \node[bad] (c3) at (64, 0) {};
+  \node[lbl] at (8, -4) {\tr{키워드 관리 모듈 추가}{Add keyword manager}};
+  \node[lbl] at (36, -4) {\tr{요약 보관 모듈 추가}{Add summary archive}};
+  \node[lbl, font=\figsmall\bfseries] (l3) at (64, -4) {\tr{관심사 자동 학습 모듈 추가}{Add interest learning}};
+  \node[tag, anchor=north] at (l3.south) {\tr{문제가 시작된 커밋}{the commit where the problem began}};
+
+  \draw[->, draw=ink, dashed] (c3.north) to[bend right=50] node[midway, above, font=\figtiny, text=ink] {\tr{문제가 생기기 전의 상태로 되돌리기}{going back to the state before the problem}} (c2.north);
+\end{tikzpicture}
+\end{fig}\end{document}
