@@ -1,4 +1,4 @@
-% Chapter 11: a rule checked only in the frontend can be skipped by a request
+% Chapter 12: a rule checked only in the frontend can be skipped by a request
 % sent straight to the API; a rule checked in the backend covers every request.
 \input{figures/_preamble}
 \begin{document}\begin{fig}
@@ -17,7 +17,7 @@
   % ---- rule only in the frontend ----
   \node[ttl] at (-11, 14) {\tr{프론트엔드에만 있는 규칙: 건너뛸 수 있는 확인}{A rule only in the frontend: a check that can be skipped}};
   \node[sub] at (-11, 9.5) {\tr{화면을 거치지 않은 요청은 확인 없이 처리된다}{a request that skips the screen is handled with no check}};
-  \node[mod] (f1) at (1.5, -1) {{\figsmall\bfseries \tr{프론트엔드}{Frontend}}\\[0.5mm]\tr{승인 확인이 있는 곳}{where approval is checked}};
+  \node[mod] (f1) at (1.5, -1) {{\figsmall\bfseries \tr{프론트엔드}{Frontend}}\\[0.5mm]\tr{권한 확인이 있는 곳}{where permission is checked}};
   \node[mod] (b1) at (41, -1) {{\figsmall\bfseries \tr{백엔드}{Backend}}\\[0.5mm]\tr{확인 없는 처리}{handles requests unchecked}};
   \node[dat] (d1) at (73.5, -1) {\tr{데이터베이스}{database}};
   \draw[arr] (f1) -- (b1); \draw[arr] (b1) -- (d1);
@@ -30,12 +30,12 @@
   \node[ttl] at (-11, -30) {\tr{백엔드에 있는 규칙: 모든 요청이 거치는 확인}{A rule in the backend: a check every request goes through}};
   \node[sub] at (-11, -34.5) {\tr{어떤 경로로 온 요청이든 같은 확인을 거친다}{requests from any path go through the same check}};
   \node[mod] (f2) at (1.5, -45) {{\figsmall\bfseries \tr{프론트엔드}{Frontend}}\\[0.5mm]\tr{사용자를 돕는 화면}{a screen that helps the user}};
-  \node[mod] (b2) at (41, -45) {{\figsmall\bfseries \tr{백엔드}{Backend}}\\[0.5mm]\tr{승인 확인이 있는 곳}{where approval is checked}};
+  \node[mod] (b2) at (41, -45) {{\figsmall\bfseries \tr{백엔드}{Backend}}\\[0.5mm]\tr{권한 확인이 있는 곳}{where permission is checked}};
   \node[dat] (d2) at (73.5, -45) {\tr{데이터베이스}{database}};
   \draw[arr] (f2) -- (b2); \draw[arr] (b2) -- (d2);
   \node[req] (r2) at (1.5, -60) {\tr{API로 직접 보낸 요청}{a direct request to the API}};
   \draw[amb] (r2.east) -- coordinate[pos=0.55] (x) (b2.south west);
   \draw[ink, line width=1pt] ($(x)+(-1.6,-1.6)$) -- ($(x)+(1.6,1.6)$) ($(x)+(-1.6,1.6)$) -- ($(x)+(1.6,-1.6)$);
-  \node[tag, anchor=west] at (30, -60) {\tr{승인이 없어서 거절되는 요청}{a request refused for lack of approval}};
+  \node[tag, anchor=west] at (30, -60) {\tr{권한이 없어서 거절되는 요청}{a request refused for lack of permission}};
 \end{tikzpicture}
 \end{fig}\end{document}
