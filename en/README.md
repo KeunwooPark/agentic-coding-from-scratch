@@ -22,7 +22,7 @@ Starting from these points, this booklet re-organizes software engineering from 
 
 This booklet covers only things that **won't change unless there is another paradigm shift**. In particular, AI tools, models, and services change every few months, so they are not covered here. When the booklet mentions a specific tool or service, it is only an example to explain an idea, not a recommendation to use it.
 
-Learning by following along helps more than just being told, so this booklet teaches by building. As you follow it, you build an AI agent system like [Hermes Agent](https://github.com/NousResearch/hermes-agent) or [OpenClaw](https://github.com/openclaw/openclaw) using agentic coding. Each chapter explains a concept and then applies it to the agent we are building. By the last chapter, you will have built a complex agent system yourself, and you will know how the agents you use every day work inside.
+A concrete example helps more than concepts alone, so this booklet uses one example across many chapters: a news summary report system that, every morning, summarizes the news on keywords you care about and sends it to you. Each chapter explains a concept and then applies it to this system.
 
 Much of this booklet is the author's opinion. Anything without a reference is the author's opinion.
 
@@ -51,7 +51,7 @@ On the other hand, if your goal is to build only what you need for yourself and 
 11. [Web/App Applications](chapter11.md)
 12. [Security](chapter12.md)
 13. [Development Methodology](chapter13.md)
-14. [What's Next?](chapter14.md)
+14. [What Matters More Than Coding](chapter14.md)
 
 ## Author
 

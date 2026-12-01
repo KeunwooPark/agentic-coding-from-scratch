@@ -94,7 +94,7 @@ We have talked about complicatedness as a problem, but a system becoming complic
 
 ### Six principles that prevent complicatedness
 
-Turn these patterns around and you get the principles a system needs to keep from becoming complicated. The AI agent we build in this booklet is designed to follow them.
+Turn these patterns around and you get the principles a system needs to keep from becoming complicated.
 
 1. **One criterion for splitting.** Modules at the same level are split by a single criterion. When something doesn't fit the criterion, don't squeeze it into some module; put a module in front that converts it to fit, or set the criterion again.
 2. **One job, one module.** Keep only one module for each job. Before building a new feature, first check whether a module already does that job.

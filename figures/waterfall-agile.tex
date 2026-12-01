@@ -1,0 +1,40 @@
+% Chapter 13: waterfall goes through every stage once and meets the user at
+% the end; agile repeats short cycles and gets feedback after each one.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    stg/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=15.6mm, minimum height=9mm, inner sep=1pt, align=center,
+                font=\figtiny, text height=1.6ex, text depth=.4ex},
+    cyc/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=24mm, minimum height=12mm, text width=23mm, inner sep=1pt,
+                align=center, font=\figtiny},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    tag/.style={font=\figtiny, text=mid},
+  ]
+  % ---- waterfall ----
+  \node[ttl] at (-11, 14) {\tr{폭포수 방법론: 모든 단계를 한 번씩 거치는 순서}{Waterfall: every stage once, in order}};
+  \node[sub] at (-11, 9.5) {\tr{한 단계를 끝낸 뒤에 다음 단계로 넘어간다}{each stage is finished before the next one starts}};
+  \node[stg] (w1) at (-3.2, 0) {\tr{요구사항}{requirements}};
+  \node[stg] (w2) at (16.4, 0) {\tr{설계}{design}};
+  \node[stg] (w3) at (36, 0) {\tr{구현}{build}};
+  \node[stg] (w4) at (55.6, 0) {\tr{테스트}{test}};
+  \node[stg] (w5) at (75.2, 0) {\tr{배포}{deploy}};
+  \foreach \a/\b in {w1/w2, w2/w3, w3/w4, w4/w5} \draw[arr] (\a) -- (\b);
+  \node[tag, anchor=east] (wt) at (83, -11) {\tr{사용자가 처음으로 써 보는 시점}{the first time the user tries it}};
+  \draw[mid] (w5.south) -- ++(0,-3.2);
+
+  \draw[soft] (-11, -18) -- (83, -18);
+
+  % ---- agile ----
+  \node[ttl] at (-11, -24) {\tr{애자일 방법론: 짧게 여러 번 하는 반복}{Agile: short cycles, repeated}};
+  \node[sub] at (-11, -28.5) {\tr{작게 만들어서 써 보고, 배운 것으로 다음 반복을 정한다}{build a little, try it, and let what you learn decide the next cycle}};
+  \node[cyc] (a1) at (1, -40) {{\figsmall\bfseries \tr{반복 1}{Cycle 1}}\\[0.5mm]\tr{계획, 구현, 배포}{plan, build, deploy}};
+  \node[cyc] (a2) at (36, -40) {{\figsmall\bfseries \tr{반복 2}{Cycle 2}}\\[0.5mm]\tr{계획, 구현, 배포}{plan, build, deploy}};
+  \node[cyc] (a3) at (71, -40) {{\figsmall\bfseries \tr{반복 3}{Cycle 3}}\\[0.5mm]\tr{계획, 구현, 배포}{plan, build, deploy}};
+  \draw[arr] (a1) -- node[above, font=\figtiny, text=mid] {\tr{피드백}{feedback}} (a2);
+  \draw[arr] (a2) -- node[above, font=\figtiny, text=mid] {\tr{피드백}{feedback}} (a3);
+  \node[tag, anchor=west] at (-11, -52) {\tr{반복이 끝날 때마다 사용자가 써 보고 피드백을 준다.}{After every cycle the user tries it and gives feedback.}};
+\end{tikzpicture}
+\end{fig}\end{document}
