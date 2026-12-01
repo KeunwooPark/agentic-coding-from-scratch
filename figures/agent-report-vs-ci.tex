@@ -1,0 +1,35 @@
+% Chapter 10: relying on the agent's report versus letting CI run every test.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum height=7mm, font=\figsmall\bfseries, align=center,
+                text height=1.6ex, text depth=.4ex},
+    dat/.style={draw=mid, rounded corners=3mm, minimum height=6mm,
+                font=\figsmall, align=center, text height=1.6ex, text depth=.4ex},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    amb/.style={->, draw=ink, dashed},
+    tag/.style={font=\figtiny, text=mid},
+  ]
+  % ---- the agent's report ----
+  \node[ttl] at (-11, 12) {\tr{에이전트의 보고에 기대는 확인}{Relying on the agent's report}};
+  \node[sub] at (-11, 7.5) {\tr{어떤 테스트가 실제로 실행되었는지 알 수 없다}{there is no way to tell which tests actually ran}};
+  \node[mod, minimum width=14mm] (a1) at (-4, -3) {\tr{에이전트}{Agent}};
+  \node[mod, minimum width=16mm] (e1) at (75, -3) {\tr{엔지니어}{Engineer}};
+  \draw[amb] (a1.east) -- node[above, font=\figtiny, text=ink] {\tr{모든 테스트를 통과했다는 보고}{a report that all tests passed}} (e1.west);
+
+  \draw[soft] (-11, -12) -- (83, -12);
+
+  % ---- CI ----
+  \node[ttl] at (-11, -18) {\tr{CI를 통한 확인}{Checking through CI}};
+  \node[sub] at (-11, -22.5) {\tr{CI가 깨끗한 환경에서 모든 테스트를 매번 실행한다}{CI runs every test in a clean environment, every time}};
+  \node[mod, minimum width=14mm] (a2) at (-4, -33) {\tr{에이전트}{Agent}};
+  \node[dat, minimum width=12mm] (ps) at (13, -33) {\tr{푸시}{push}};
+  \node[mod, minimum width=20mm] (ci) at (33, -33) {\tr{CI: 테스트 실행}{CI: run tests}};
+  \node[dat, minimum width=16mm] (rs) at (55, -33) {\tr{실제 결과}{actual result}};
+  \node[mod, minimum width=16mm] (e2) at (75, -33) {\tr{엔지니어}{Engineer}};
+  \draw[arr] (a2) -- (ps); \draw[arr] (ps) -- (ci); \draw[arr] (ci) -- (rs); \draw[arr] (rs) -- (e2);
+  \node[tag, anchor=west] at (-11, -41) {\tr{CI의 결과는 에이전트의 보고에 좌우되지 않는다.}{The CI result does not depend on what the agent reports.}};
+\end{tikzpicture}
+\end{fig}\end{document}

@@ -1,0 +1,36 @@
+% Chapter 10: the CI/CD pipeline. A push triggers the tests (CI); only passing
+% changes are merged; merged code is deployed to production (CD).
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum height=7mm, font=\figsmall\bfseries, align=center,
+                text height=1.6ex, text depth=.4ex},
+    dat/.style={draw=mid, rounded corners=3mm, minimum height=6mm,
+                font=\figsmall, align=center, text height=1.6ex, text depth=.4ex},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    brc/.style={decorate, decoration={brace, amplitude=1.5mm}, draw=mid},
+    lbl/.style={font=\figsmall},
+    tag/.style={font=\figtiny, text=mid},
+    amb/.style={->, draw=ink, dashed},
+  ]
+  \node[ttl] at (-11, 25) {\tr{CI/CD 파이프라인}{The CI/CD pipeline}};
+  \node[sub] at (-11, 20.5) {\tr{코드가 올라올 때마다 같은 과정이 자동으로 실행된다}{the same steps run automatically every time code is pushed}};
+
+  \node[dat, minimum width=14mm] (ps) at (-4, 0) {\tr{푸시}{push}};
+  \node[mod, minimum width=18mm] (ts) at (16.25, 0) {\tr{테스트 실행}{run tests}};
+  \node[dat, minimum width=13mm] (mg) at (36, 0) {\tr{병합}{merge}};
+  \node[mod, minimum width=14mm] (dp) at (53.75, 0) {\tr{배포}{deploy}};
+  \node[mod, minimum width=18mm] (pr) at (74, 0) {\tr{프로덕션 환경}{Production}};
+  \draw[arr] (ps) -- (ts); \draw[arr] (ts) -- (mg); \draw[arr] (mg) -- (dp); \draw[arr] (dp) -- (pr);
+
+  \draw[brc] (7.25, 6) -- (42.5, 6);
+  \node[lbl, anchor=south] at (24.9, 8.5) {\tr{CI: 지속적 통합}{CI: continuous integration}};
+  \draw[brc] (46.75, 6) -- (83, 6);
+  \node[lbl, anchor=south] at (64.9, 8.5) {\tr{CD: 지속적 배포}{CD: continuous deployment}};
+
+  \node[dat, draw=ink, minimum width=30mm, font=\figtiny] (fl) at (16.25, -14) {\tr{테스트 실패에 따른 중단과 알림}{stop and notify when a test fails}};
+  \draw[amb] (ts.south) -- (fl.north);
+\end{tikzpicture}
+\end{fig}\end{document}
