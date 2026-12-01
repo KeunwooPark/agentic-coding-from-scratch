@@ -32,5 +32,5 @@ to `main`. It serves every language folder plus `img/` and `pdf/`, so after
 changing figures or text, rebuild and commit `make figures` / `make pdf`
 for the site to pick them up.
 
-The key colour is coral blue (`#2e9fd3`): `--accent` in `site/style.css` and
+The key colour is royal blue (`#4169e1`): `--accent` in `site/style.css` and
 `bg` in `book/cover.tex`.

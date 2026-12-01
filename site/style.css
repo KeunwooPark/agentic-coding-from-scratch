@@ -1,14 +1,14 @@
-/* Website styles (`make site`). Accent = coral blue, the cover's colour. */
+/* Website styles (`make site`). Accent = royal blue, the cover's colour. */
 
 :root {
   --bg: #ffffff;
   --ink: #14212b;
   --muted: #5e6b75;
   --line: #dce7ee;
-  --tint: #e3f3fb;
+  --tint: #e6ecfc;
   --code-bg: #f3f8fb;
-  --accent: #2e9fd3;
-  --accent-ink: #0d2230;
+  --accent: #4169e1;
+  --accent-ink: #ffffff;
   --topbar: 3.25rem;
   --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, "D2Coding",
     "Noto Sans Mono CJK KR", monospace;
@@ -22,7 +22,7 @@
     --ink: #e4ebf0;
     --muted: #98a6b1;
     --line: #26333d;
-    --tint: #123346;
+    --tint: #1a2a5c;
     --code-bg: #18222a;
   }
 }
@@ -223,7 +223,7 @@ h1 {
   margin: 0 0 2rem;
 }
 
-/* a short coral-blue bar above each chapter title, like the cover */
+/* a short royal-blue bar above each chapter title, like the cover */
 h1::before {
   content: "";
   display: block;
