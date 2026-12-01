@@ -1,4 +1,4 @@
-# 에이전틱 코딩 처음 시작하기 · Agentic Coding From Scratch
+# 에이전틱 코딩 처음 시작하기 / Agentic Coding From Scratch
 
 엔지니어가 되고 싶은 비엔지니어를 위해, 에이전틱 코딩에 필요한 소프트웨어 엔지니어링 기본기를 다시 정리한 소책자.
 
