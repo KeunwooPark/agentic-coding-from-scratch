@@ -49,9 +49,9 @@
 
 % Print colours in CMYK.
 \selectcolormodel{cmyk}
-\definecolor{bg}{cmyk}{0.78,0.25,0,0.10}     % coral blue (the key colour; site/style.css --accent)
-\definecolor{ink}{cmyk}{0,0,0,1}              % pure black (K only)
-\definecolor{ink2}{cmyk}{0,0,0,0.75}
+\definecolor{bg}{cmyk}{0.71,0.53,0,0.12}     % royal blue (the key colour)
+\definecolor{ink}{cmyk}{0,0,0,0}              % white (no ink): text knocked out of the blue
+\definecolor{ink2}{cmyk}{0,0,0,0}
 
 % TrimBox = cut line, BleedBox = whole page (read by print preflight).
 \AddToHook{shipout/background}{\put(0,0){\special{pdf:put @thispage <<
@@ -61,7 +61,7 @@
 
 % Background of the inside of the cover (page 2). Use {cmyk}{0,0,0,0} for
 % unprinted white paper.
-\definecolor{insidebg}{cmyk}{0,0,0,0}  % white (no ink); use \colorlet{insidebg}{bg} for coral blue
+\definecolor{insidebg}{cmyk}{0,0,0,0}  % white (no ink); use \colorlet{insidebg}{bg} for royal blue
 
 % Cut / safe-area lines for one panel on its own page (split mode).
 \newcommand\panelguides{%
