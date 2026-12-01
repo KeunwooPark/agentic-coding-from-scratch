@@ -11,8 +11,6 @@
     lbl/.style={font=\figtiny},
     tag/.style={font=\figtiny, text=mid},
   ]
-  \node[ttl] at (-11, 27) {\tr{웹 애플리케이션의 세 부분}{The three parts of a web application}};
-  \node[sub] at (-11, 22.5) {\tr{화면, 규칙, 데이터가 서로 다른 곳에 있다}{the screen, the rules and the data live in different places}};
 
   \node[mod, minimum width=27mm, text width=24mm] (fe) at (2.5, 0)
     {{\figsmall\bfseries \tr{프론트엔드}{Frontend}}\\[0.8mm]\tr{사용자의 기기에서 그리는 화면}{the screen, drawn on the user's device}};
@@ -26,6 +24,5 @@
   \draw[<->, draw=ink] (be.east) -- (db.west);
   \node[hd] at (22, 12.5) {API};
 
-  \node[tag, anchor=west] at (-11, -14) {\tr{API는 프론트엔드와 백엔드가 요청과 응답을 주고받는 인터페이스다.}{The API is the interface between the frontend and the backend.}};
 \end{tikzpicture}
 \end{fig}\end{document}

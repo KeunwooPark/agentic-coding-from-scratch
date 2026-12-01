@@ -14,8 +14,7 @@
     amb/.style={->, draw=ink, dashed},
     tag/.style={font=\figtiny, text=mid},
   ]
-  \node[ttl] at (-11, 12) {\tr{처음: 서로 물고 물린 의존 관계}{Before: modules depending on each other}};
-  \node[sub] at (-11, 7.5) {\tr{리포트 포맷터와 기사 검색이 서로의 결과를 쓴다}{the formatter and search each use the other's output}};
+  \node[ttl] at (-11, 8.5) {\tr{처음}{Before}};
   \node[mod] (fm) at (0, -2) {\tr{리포트 포맷터}{Report formatter}};
   \node[mod] (sr) at (66, -2) {\tr{기사 검색}{Article search}};
   \draw[arr] ([yshift=1.5mm]fm.east) -- node[tag, above=0.3mm] {\tr{리포트 파일}{report files}} ([yshift=1.5mm]sr.west);
@@ -23,8 +22,7 @@
 
   \draw[soft] (-11, -13) -- (79, -13);
 
-  \node[ttl] at (-11, -19) {\tr{개선: 한 방향으로 흐르는 의존 관계}{After: dependencies flowing one way}};
-  \node[sub] at (-11, -23.5) {\tr{둘 다 필요한 것을 요약 보관 모듈로 떼어 낸다}{what both need moves into a summary archive module}};
+  \node[ttl] at (-11, -22.5) {\tr{개선}{After}};
   \node[mod] (sm) at (0, -36.5) {\tr{콘텐츠 요약}{Summarize}};
   \node[mod] (ar) at (33, -36.5) {\tr{요약 보관}{Summary archive}};
   \node[mod] (fm2) at (66, -31) {\tr{리포트 포맷터}{Report formatter}};

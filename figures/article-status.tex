@@ -13,8 +13,7 @@
     amb/.style={->, draw=ink, dashed},
     tag/.style={font=\figtiny, text=mid},
   ]
-  \node[ttl] at (-11, 12) {\tr{처음: 모듈별 개별 소스 및 판단}{Before: a separate source and decision per module}};
-  \node[sub] at (-11, 7.5) {\tr{모듈마다 자기 목록을 보고 처리 여부를 판단한다}{each module checks its own list to decide}};
+  \node[ttl] at (-11, 8.5) {\tr{처음}{Before}};
   \node[mod] (f) at (0, 0) {\tr{콘텐츠 수집}{Fetch}};
   \node[mod] (s) at (33, 0) {\tr{콘텐츠 요약}{Summarize}};
   \node[mod] (d) at (66, 0) {\tr{리포트 전달}{Deliver}};
@@ -29,8 +28,7 @@
 
   \draw[soft] (-11, -20) -- (79, -20);
 
-  \node[ttl] at (-11, -26) {\tr{개선: 하나의 소스를 하나의 모듈이 관리}{After: one module managing one source}};
-  \node[sub] at (-11, -30.5) {\tr{모든 모듈이 같은 약속에 따라 상태를 알린다}{every module reports status by the same agreement}};
+  \node[ttl] at (-11, -29.5) {\tr{개선}{After}};
   \node[mod] (f2) at (0, -38) {\tr{콘텐츠 수집}{Fetch}};
   \node[mod] (s2) at (33, -38) {\tr{콘텐츠 요약}{Summarize}};
   \node[mod] (d2) at (66, -38) {\tr{리포트 전달}{Deliver}};

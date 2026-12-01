@@ -13,8 +13,6 @@
     pct/.style={font=\figsmall, anchor=west},
     tag/.style={font=\figtiny, text=mid, anchor=west},
   ]
-  \node[ttl] at (-11, 14) {\tr{다음에 올 말을 확률로 예측하는 LLM}{An LLM predicting what comes next}};
-  \node[sub] at (-11, 9.5) {\tr{LLM은 다음에 올 수 있는 말에 확률을 매기고, 그중 하나를 고른다}{the LLM gives each possible next phrase a probability and picks one}};
 
   \node[dat] (in) at (2, -6) {\tr{대한민국의 수도는?}{What is the capital\\of South Korea?}};
   \node[mod] (llm) at (29, -6) {LLM};
@@ -26,6 +24,5 @@
     \fill[lite, draw=ink] (60, \y-1.8) rectangle ++(\p*0.2, 3.6);
     \node[pct] at (60+\p*0.2+0.8, \y) {\p\%};
   }
-  \node[tag] at (-11, -19) {\tr{확률은 설명을 위한 예시다.}{The probabilities are only an illustration.}};
 \end{tikzpicture}
 \end{fig}\end{document}

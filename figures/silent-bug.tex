@@ -11,8 +11,7 @@
     soft2/.style={draw=ink, line width=1pt},
   ]
   % ---- loud error ----
-  \node[ttl] at (-11, 22) {\tr{스스로 드러나는 에러}{An error that shows itself}};
-  \node[sub] at (-11, 17.5) {\tr{프로그램이 멈추고, 에러 메시지가 문제의 위치를 알려 준다}{the program stops, and the error message points to the problem}};
+  \node[ttl] at (-11, 18.5) {\tr{스스로 드러나는 에러}{An error that shows itself}};
   \draw[intent] (-6, 4) -- (78, 4);
   \draw[soft2] (-6, 4) -- (30, 4) -- (36, 9);
   \draw[soft2] (33.5, 6.5) -- (38.5, 11.5) (33.5, 11.5) -- (38.5, 6.5);
@@ -22,11 +21,10 @@
   \node[lbl, anchor=north west] at (-6, 3) {\tr{나의 의도와 소프트웨어}{my intent and the software}};
   \draw[arr] (-8, -3) -- (82, -3) node[tag, anchor=north east, yshift=-0.5mm] {\tr{시간}{time}};
 
-  \draw[soft] (-11, -9) -- (83, -9);
+  \draw[soft] (-11, -10.5) -- (83, -10.5);
 
   % ---- silent bug ----
-  \node[ttl] at (-11, -14) {\tr{조용히 생기는 버그}{A bug that grows quietly}};
-  \node[sub] at (-11, -18.5) {\tr{프로그램은 잘 동작하지만, 나의 의도에서 조금씩 멀어진다}{the program runs fine, but drifts away from my intent}};
+  \node[ttl] at (-11, -17.5) {\tr{조용히 생기는 버그}{A bug that grows quietly}};
   \draw[intent] (-6, -40) -- (68, -40);
   \draw[soft2] (-6, -40) .. controls (25, -40) and (45, -36) .. (68, -26);
   \node[lbl, anchor=north west] at (-6, -41) {\tr{나의 의도}{my intent}};

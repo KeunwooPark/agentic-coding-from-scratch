@@ -10,8 +10,7 @@
     lo/.style={draw=ink, fill=white},
   ]
   % ---- coding ----
-  \node[ttl] at (-11, 22) {\tr{코딩}{Coding}};
-  \node[sub] at (-11, 17.5) {\tr{설계 사이에 인지 부하가 낮은 코드 작성 시간이 있다}{low-load stretches of writing code sit between designs}};
+  \node[ttl] at (-11, 18.5) {\tr{코딩}{Coding}};
   \foreach \i in {0, 1, 2} {
     \draw[hi] (\i*26, 0) rectangle ++(10, 12);
     \node[lab] at (\i*26+5, 6) {\tr{설계}{design}};
@@ -22,11 +21,10 @@
   \draw[arr] (-2, 0) -- (-2, 14);
   \node[tag, rotate=90, anchor=south] at (-3.5, 6.5) {\tr{인지 부하}{cognitive load}};
 
-  \draw[soft] (-11, -9) -- (83, -9);
+  \draw[soft] (-11, -10.5) -- (83, -10.5);
 
   % ---- agentic coding ----
-  \node[ttl] at (-11, -15) {\tr{에이전틱 코딩}{Agentic coding}};
-  \node[sub] at (-11, -19.5) {\tr{인지 부하가 큰 설계와 검토가 쉬지 않고 이어진다}{high-load design and review follow each other without a break}};
+  \node[ttl] at (-11, -18.5) {\tr{에이전틱 코딩}{Agentic coding}};
   \foreach \i in {0, 1, 2} {
     \draw[hi] (\i*26, -37) rectangle ++(10, 12);
     \node[lab] at (\i*26+5, -31) {\tr{설계}{design}};
@@ -37,6 +35,5 @@
   \draw[arr] (-2, -37) -- (82, -37) node[tag, anchor=north east, yshift=-0.5mm] {\tr{시간}{time}};
   \draw[arr] (-2, -37) -- (-2, -23);
   \node[tag, rotate=90, anchor=south] at (-3.5, -30.5) {\tr{인지 부하}{cognitive load}};
-  \node[tag, anchor=west] at (-11, -44.5) {\tr{설계와 검토 사이의 짧은 틈은 AI가 코드를 생성하는 시간이다.}{The short gaps between design and review are when the AI generates code.}};
 \end{tikzpicture}
 \end{fig}\end{document}

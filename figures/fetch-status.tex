@@ -13,8 +13,7 @@
     amb/.style={->, draw=ink, dashed},
     tag/.style={font=\figtiny, text=mid},
   ]
-  \node[ttl] at (-11, 12) {\tr{처음: 조용히 멈춘 수집}{Before: fetching that stopped silently}};
-  \node[sub] at (-11, 7.5) {\tr{오류 없이 빈 본문을 넘긴다}{empty bodies are passed on without an error}};
+  \node[ttl] at (-11, 8.5) {\tr{처음}{Before}};
   \node[mod] (f) at (0, 0) {\tr{콘텐츠 수집}{Fetch}};
   \node[mod] (s) at (33, 0) {\tr{콘텐츠 요약}{Summarize}};
   \node[dat] (r) at (66, 0) {\tr{리포트}{report}};
@@ -25,8 +24,7 @@
 
   \draw[soft] (-11, -13) -- (79, -13);
 
-  \node[ttl] at (-11, -19) {\tr{개선: 상태까지 알리는 수집 모듈}{After: a fetch module that reports its state}};
-  \node[sub] at (-11, -23.5) {\tr{상태 점검 모듈이 상태를 모아 리포트에 경고를 붙인다}{a status check module collects it and warns in the report}};
+  \node[ttl] at (-11, -22.5) {\tr{개선}{After}};
   \node[mod] (f2) at (0, -31) {\tr{콘텐츠 수집}{Fetch}};
   \node[mod] (s2) at (33, -31) {\tr{콘텐츠 요약}{Summarize}};
   \node[dat, font=\figsmall\bfseries] (r2) at (66, -31) {\tr{리포트 + 경고}{report + warning}};

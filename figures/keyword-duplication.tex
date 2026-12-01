@@ -13,8 +13,7 @@
     amb/.style={->, draw=ink, dashed},
     tag/.style={font=\figtiny, text=mid},
   ]
-  \node[ttl] at (-11, 12) {\tr{처음: 같은 일을 하는 두 모듈}{Before: two modules doing the same job}};
-  \node[sub] at (-11, 7.5) {\tr{답장 처리 모듈도 키워드를 따로 관리한다}{the reply handler manages keywords on its own too}};
+  \node[ttl] at (-11, 8.5) {\tr{처음}{Before}};
   \node[dat] (in1) at (0, 0) {\tr{설정 변경}{settings change}};
   \node[dat] (in2) at (0, -11) {\tr{답장 메일}{reply email}};
   \node[mod] (km) at (32, 0) {\tr{키워드 관리}{Keyword manager}};
@@ -28,8 +27,7 @@
 
   \draw[soft] (-11, -22) -- (79, -22);
 
-  \node[ttl] at (-11, -28) {\tr{개선: 한 모듈이 맡는 키워드 관리}{After: keyword handling owned by one module}};
-  \node[sub] at (-11, -32.5) {\tr{답장 처리 모듈도 키워드 관리 모듈에 요청한다}{the reply handler asks the keyword manager too}};
+  \node[ttl] at (-11, -31.5) {\tr{개선}{After}};
   \node[dat] (in3) at (0, -40) {\tr{설정 변경}{settings change}};
   \node[mod] (rp2) at (0, -51) {\tr{답장 처리}{Reply handler}};
   \node[mod] (km2) at (32, -45.5) {\tr{키워드 관리}{Keyword manager}};

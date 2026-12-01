@@ -13,8 +13,7 @@
     sub/.style={font=\figsmall, text=mid, anchor=west},
   ]
   % ---- usually ----
-  \node[ttl] at (-11, 14) {\tr{평소: 이름과 설명만 들어간 입력}{Usually: an input with only the name and description}};
-  \node[sub] at (-11, 9.5) {\tr{에이전트는 각 스킬의 이름과 한 줄 설명만 알고 있다}{the agent knows only each skill's name and one-line description}};
+  \node[ttl] at (-11, 10.5) {\tr{평소}{Usually}};
 
   \node[hd] at (4, 3) {\tr{기사 요약 스킬}{Article summary skill}};
   \node[item] (n1) at (4, -3) {\tr{이름과 설명}{name and description}};
@@ -27,11 +26,10 @@
   \node[inp] (u1) at (61, -15) {\tr{모듈 입력}{module input}};
   \draw[arr] (n1.east) -- (k1.west);
 
-  \draw[soft] (-11, -27) -- (83, -27);
+  \draw[soft] (-11, -28.5) -- (83, -28.5);
 
   % ---- when a request matches ----
-  \node[ttl] at (-11, -33) {\tr{입력이 맞을 때: 지시문 전체가 더해진 입력}{When the input matches: an input with the full instructions}};
-  \node[sub] at (-11, -37.5) {\tr{입력이 스킬 설명과 맞으면 에이전트가 지시문 전체를 읽어 입력에 더한다}{the agent reads the full instructions and adds them to the input}};
+  \node[ttl] at (-11, -36.5) {\tr{입력이 스킬 설명과 맞을 때}{When the input matches a skill}};
 
   \node[hd] at (4, -44) {\tr{기사 요약 스킬}{Article summary skill}};
   \node[item] (n2) at (4, -50) {\tr{이름과 설명}{name and description}};

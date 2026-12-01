@@ -16,8 +16,7 @@
     tag/.style={font=\figtiny, text=mid},
   ]
   % ---- behaviour tests only ----
-  \node[ttl] at (-11, 12) {\tr{동작 테스트만 있을 때: 통과하는 지름길}{Behaviour tests only: the shortcut passes}};
-  \node[sub] at (-11, 7.5) {\tr{키워드는 잘 추가되므로 모든 테스트가 통과한다}{keywords still get added, so every test passes}};
+  \node[ttl] at (-11, 8.5) {\tr{동작 테스트만 있을 때}{Behaviour tests only}};
   \node[mod] (km) at (2, 0) {\tr{키워드 관리}{Keyword manager}};
   \node[mod] (ln) at (2, -11) {\tr{관심사 자동 학습}{Interest learning}};
   \node[dat] (cf) at (38, -5.5) {\tr{설정 파일}{settings file}};
@@ -25,11 +24,10 @@
   \draw[amb] (ln.east) -- (cf.west);
   \node[pass] (p1) at (68, -5.5) {\tr{동작 테스트: 통과}{behaviour tests: pass}};
 
-  \draw[soft] (-11, -20) -- (83, -20);
+  \draw[soft] (-11, -21.5) -- (83, -21.5);
 
   % ---- with a structure test ----
-  \node[ttl] at (-11, -26) {\tr{구조 테스트가 있을 때: 드러나는 지름길}{With a structure test: the shortcut is caught}};
-  \node[sub] at (-11, -30.5) {\tr{규칙을 어긴 경로를 구조 테스트가 찾아낸다}{the structure test finds the path that breaks the rule}};
+  \node[ttl] at (-11, -29.5) {\tr{구조 테스트가 있을 때}{With a structure test}};
   \node[mod] (km2) at (2, -38) {\tr{키워드 관리}{Keyword manager}};
   \node[mod] (ln2) at (2, -49) {\tr{관심사 자동 학습}{Interest learning}};
   \node[dat] (cf2) at (38, -43.5) {\tr{설정 파일}{settings file}};
