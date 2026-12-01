@@ -12,6 +12,8 @@
 #   make cover-a5-split -> build/cover-a5-split.pdf + build/cover-a5-split-guides.pdf
 #   make pdf     -> pdf/agentic-coding-from-scratch-<lang>.pdf, the reading PDF
 #                   for the website: A5 interior with the covers, committed
+#   make og      -> img/<lang>/og-image.png, the website's link-preview image
+#                   (Open Graph), from book/og-image.tex; committed
 #   make site    -> build/site/, the website (GitHub Pages): every language
 #                   folder as HTML, plus img/ and pdf/. Needs only pandoc.
 #   make pages   -> print the interior page count
@@ -44,7 +46,7 @@ FIGURE_LANGS := ko en
 FIGURES := $(patsubst %,img/$(lang)/%.pdf,$(FIGURE_NAMES))
 ALL_FIGURES := $(foreach l,$(FIGURE_LANGS),$(patsubst %,img/$(l)/%.pdf,$(FIGURE_NAMES)))
 
-.PHONY: all book book-a5 cover cover-a5 cover-split cover-a5-split guides pages figures pdf site clean
+.PHONY: all book book-a5 cover cover-a5 cover-split cover-a5-split guides pages figures pdf og site clean
 
 all: book cover
 
@@ -103,14 +105,14 @@ $(OUT)/book-a5.pdf: $(OUT)/book-a5.tex $(FIGURES) $(wildcard img/shared/*)
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) $< >/dev/null
 	@pdfinfo $@ | grep -E '^(Pages|Page size)'
 
-$(OUT)/cover.pdf: book/cover.tex $(lang)/cover-text.tex Makefile | $(OUT)
+$(OUT)/cover.pdf: book/cover.tex book/cover-diagram.tex $(lang)/cover-text.tex Makefile | $(OUT)
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover "\def\coverlang{$(lang)}\def\spine{$(SPINE)}\input{book/cover.tex}" >/dev/null
 	@# second run places the overlay correctly
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover "\def\coverlang{$(lang)}\def\spine{$(SPINE)}\input{book/cover.tex}" >/dev/null
 
-$(OUT)/cover-guides.pdf: book/cover.tex $(lang)/cover-text.tex Makefile | $(OUT)
+$(OUT)/cover-guides.pdf: book/cover.tex book/cover-diagram.tex $(lang)/cover-text.tex Makefile | $(OUT)
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover-guides "\def\coverlang{$(lang)}\def\spine{$(SPINE)}\def\guides{}\input{book/cover.tex}" >/dev/null
 	@# second run places the overlay correctly
@@ -118,37 +120,37 @@ $(OUT)/cover-guides.pdf: book/cover.tex $(lang)/cover-text.tex Makefile | $(OUT)
 	  -jobname=cover-guides "\def\coverlang{$(lang)}\def\spine{$(SPINE)}\def\guides{}\input{book/cover.tex}" >/dev/null
 
 A5COVER = \def\spine{$(SPINE_A5)}\def\trimW{148}\def\trimH{210}
-$(OUT)/cover-a5.pdf: book/cover.tex $(lang)/cover-text.tex Makefile | $(OUT)
+$(OUT)/cover-a5.pdf: book/cover.tex book/cover-diagram.tex $(lang)/cover-text.tex Makefile | $(OUT)
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover-a5 "\def\coverlang{$(lang)}$(A5COVER)\input{book/cover.tex}" >/dev/null
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover-a5 "\def\coverlang{$(lang)}$(A5COVER)\input{book/cover.tex}" >/dev/null
 
-$(OUT)/cover-a5-guides.pdf: book/cover.tex $(lang)/cover-text.tex Makefile | $(OUT)
+$(OUT)/cover-a5-guides.pdf: book/cover.tex book/cover-diagram.tex $(lang)/cover-text.tex Makefile | $(OUT)
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover-a5-guides "\def\coverlang{$(lang)}$(A5COVER)\def\guides{}\input{book/cover.tex}" >/dev/null
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover-a5-guides "\def\coverlang{$(lang)}$(A5COVER)\def\guides{}\input{book/cover.tex}" >/dev/null
 
-$(OUT)/cover-split.pdf: book/cover.tex $(lang)/cover-text.tex Makefile | $(OUT)
+$(OUT)/cover-split.pdf: book/cover.tex book/cover-diagram.tex $(lang)/cover-text.tex Makefile | $(OUT)
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover-split "\def\coverlang{$(lang)}\def\split{}\input{book/cover.tex}" >/dev/null
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover-split "\def\coverlang{$(lang)}\def\split{}\input{book/cover.tex}" >/dev/null
 
-$(OUT)/cover-split-guides.pdf: book/cover.tex $(lang)/cover-text.tex Makefile | $(OUT)
+$(OUT)/cover-split-guides.pdf: book/cover.tex book/cover-diagram.tex $(lang)/cover-text.tex Makefile | $(OUT)
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover-split-guides "\def\coverlang{$(lang)}\def\split{}\def\guides{}\input{book/cover.tex}" >/dev/null
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover-split-guides "\def\coverlang{$(lang)}\def\split{}\def\guides{}\input{book/cover.tex}" >/dev/null
 
-$(OUT)/cover-a5-split.pdf: book/cover.tex $(lang)/cover-text.tex Makefile | $(OUT)
+$(OUT)/cover-a5-split.pdf: book/cover.tex book/cover-diagram.tex $(lang)/cover-text.tex Makefile | $(OUT)
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover-a5-split "\def\coverlang{$(lang)}$(A5COVER)\def\split{}\input{book/cover.tex}" >/dev/null
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover-a5-split "\def\coverlang{$(lang)}$(A5COVER)\def\split{}\input{book/cover.tex}" >/dev/null
 
-$(OUT)/cover-a5-split-guides.pdf: book/cover.tex $(lang)/cover-text.tex Makefile | $(OUT)
+$(OUT)/cover-a5-split-guides.pdf: book/cover.tex book/cover-diagram.tex $(lang)/cover-text.tex Makefile | $(OUT)
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=cover-a5-split-guides "\def\coverlang{$(lang)}$(A5COVER)\def\split{}\def\guides{}\input{book/cover.tex}" >/dev/null
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
@@ -157,7 +159,7 @@ $(OUT)/cover-a5-split-guides.pdf: book/cover.tex $(lang)/cover-text.tex Makefile
 # Reading PDF: the A5 interior with the A5 covers (split, no bleed) as its
 # first and last pages. book.tex places them when `cover` is set.
 EBOOK_COVER = $(A5COVER)\def\bleed{0}\def\split{}
-$(OUT)/ebook-cover.pdf: book/cover.tex $(lang)/cover-text.tex Makefile | $(OUT)
+$(OUT)/ebook-cover.pdf: book/cover.tex book/cover-diagram.tex $(lang)/cover-text.tex Makefile | $(OUT)
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
 	  -jobname=ebook-cover "\def\coverlang{$(lang)}$(EBOOK_COVER)\input{book/cover.tex}" >/dev/null
 	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(OUT) \
@@ -188,8 +190,20 @@ $(PDF): $(OUT)/ebook.pdf
 # with metadata.yaml), laid out like the repo so relative links keep working.
 # Uses the committed PNGs and PDFs, so CI needs no TeX.
 SITE := $(BUILD)/site
+# Public address of the site: Open Graph tags need absolute URLs.
+SITE_URL ?= https://keunwoopark.github.io/agentic-coding-from-scratch/
+# The source repository, linked from each edition on the front page.
+GITHUB_URL ?= https://github.com/KeunwooPark/agentic-coding-from-scratch
 SITE_LANGS := $(patsubst %/metadata.yaml,%,$(wildcard */metadata.yaml))
 SITE_DEPS := site/template.html site/site.lua site/landing.html site/landing.lua site/style.css
+
+# Link-preview image (Open Graph) for the website, 1200x630, per language.
+og: $(foreach l,$(SITE_LANGS),img/$(l)/og-image.png)
+img/%/og-image.png: book/og-image.tex book/cover-diagram.tex %/cover-text.tex | $(BUILD)
+	@mkdir -p $(BUILD)/og
+	xelatex -interaction=nonstopmode -halt-on-error -output-directory=$(BUILD)/og \
+	  -jobname=og-$* "\def\coverlang{$*}\input{book/og-image.tex}" >/dev/null
+	pdftocairo -png -singlefile -scale-to-x 1200 -scale-to-y 630 $(BUILD)/og/og-$*.pdf img/$*/og-image
 
 site: $(SITE_DEPS)
 	rm -rf $(SITE)
@@ -200,12 +214,14 @@ site: $(SITE_DEPS)
 	    out=$$(basename $$f .md); [ $$out = README ] && out=index; \
 	    pandoc $$f --from markdown --to html5 --standalone --wrap=none \
 	      --metadata-file $$l/metadata.yaml \
+	      --metadata site-url=$(SITE_URL) --metadata page-path=$$l/$$out.html \
 	      --lua-filter site/site.lua --template site/template.html \
 	      -o $(SITE)/$$l/$$out.html; \
 	  done; \
 	  echo "site: $$l ($$(ls $(SITE)/$$l | wc -l) pages)"; \
 	done
 	pandoc site/landing.md --from markdown --to html5 --standalone --wrap=none \
+	  --metadata site-url=$(SITE_URL) --metadata github-url=$(GITHUB_URL) \
 	  --lua-filter site/landing.lua --template site/landing.html -o $(SITE)/index.html
 	cp site/style.css $(SITE)/
 	cp -r img $(SITE)/img

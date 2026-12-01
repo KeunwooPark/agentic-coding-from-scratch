@@ -40,12 +40,13 @@
 
 \usepackage[paperwidth=\pageW mm, paperheight=\pageH mm, margin=0pt]{geometry}
 \usepackage{fontspec}
-% fonts, \booktitle, \bookauthor, \fronttitle, \loop..., \backtext
+% fonts, \booktitle, \bookauthor, \fronttitle, \backtext
 \input{\coverlang/cover-text}
 \providecommand\backleading{14.5}  % back-cover line spacing (pt); a language may set it
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+\input{book/cover-diagram}
 
 % Print colours in CMYK.
 \selectcolormodel{cmyk}
@@ -92,19 +93,10 @@
           font=\sffamily\bfseries\fontsize{25}{34}\selectfont]
       at (14, \trimH-24) {\fronttitle};
 
-    % the agent loop (think -> act -> observe), centred across the panel and
-    % in the space between title and author
-    \begin{scope}[shift={(\trimW/2,\trimH/2-29.5)}, line width=0.9pt, draw=ink,
-                  every node/.style={text=ink}]
-      \def\R{26}
-      \foreach \a/\t in {90/\loopthink, -30/\loopact, 210/\loopobserve}
-        \draw (\a:\R) circle (10)
-          node[font=\sffamily\bfseries\fontsize{9}{11}\selectfont] {\t};
-      \foreach \s/\e in {64/-4, -56/-124, 184/116}
-        \draw[-{Stealth[length=2.6mm,width=2mm]}]
-          (\s:\R) arc[start angle=\s, end angle=\e, radius=\R];
-      \node[align=center, font=\sffamily\fontsize{7.5}{9.5}\selectfont]
-        at (0,0) {\loopcenter};
+    % a system of modules (book/cover-diagram.tex), centred across the panel
+    % and in the space between title and author
+    \begin{scope}[shift={(\trimW/2,\trimH/2-29.5)}]
+      \coverdiagram
     \end{scope}
 
     \node[anchor=south west, inner sep=0, text=ink,

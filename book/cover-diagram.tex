@@ -1,0 +1,22 @@
+% The cover diagram, shared by cover.tex and og-image.tex: a system of
+% modules whose dependencies flow one way, from the top down (Chapters 2-3).
+% \coverdiagram draws it centred on the current origin, about 66 x 52 mm,
+% in the colour `ink`; put it in a scope to move or scale it.
+\newcommand\coverdiagram{%
+  \begin{scope}[line width=0.9pt, draw=ink,
+      box/.style={draw=ink, rounded corners=1.2mm, minimum width=14mm,
+                  minimum height=9mm, inner sep=0},
+      dep/.style={-{Stealth[length=2.4mm,width=1.9mm]}}]
+    \node[box] (a)  at (0, 21.5) {};
+    \node[box] (b1) at (-15, 0) {};
+    \node[box] (b2) at (15, 0) {};
+    \node[box] (c1) at (-26, -21.5) {};
+    \node[box, fill=ink] (c2) at (0, -21.5) {};
+    \node[box] (c3) at (26, -21.5) {};
+    \draw[dep] (a) -- (b1);
+    \draw[dep] (a) -- (b2);
+    \draw[dep] (b1) -- (c1);
+    \draw[dep] (b1) -- (c2);
+    \draw[dep] (b2) -- (c2);
+    \draw[dep] (b2) -- (c3);
+  \end{scope}}

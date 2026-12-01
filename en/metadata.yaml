@@ -17,9 +17,11 @@ toc-title: Contents       # heading of the book's table of contents
 
 # Website (`make site`, see site/).
 language-name: English
+og-locale: en_US   # Open Graph locale of the link previews
 site-description: Basic software engineering, re-organized for agentic coding, for non-engineers who want to become engineers.
 site-read: Read
 site-pdf: Download PDF (A5)
+site-github: View on GitHub
 site-prev: Previous
 site-next: Next
 site-skip: Skip to content

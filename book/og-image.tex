@@ -1,0 +1,32 @@
+% Link-preview image for the website (Open Graph / Twitter card), one per
+% language: 1200x630 px, the cover's colour, title, author and the module diagram
+% from book/cover-diagram.tex.
+% Words and fonts come from <lang>/cover-text.tex like the cover.
+% Build with `make og` -> img/<lang>/og-image.png (committed, the site needs no TeX).
+\providecommand\coverlang{ko}
+\documentclass{article}
+\usepackage[paperwidth=160mm, paperheight=84mm, margin=0pt]{geometry}
+\usepackage{fontspec}
+\input{\coverlang/cover-text}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{book/cover-diagram}
+\definecolor{bg}{HTML}{4169E1}   % royal blue, site/style.css --accent
+\pagestyle{empty}
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm,
+    shift={(current page.south west)}]
+  \fill[bg] (0,0) rectangle (160,84);
+  \node[anchor=north west, align=left, inner sep=0, text=white,
+        font=\sffamily\bfseries\fontsize{19}{26}\selectfont]
+    at (12, 70) {\fronttitle};
+  \node[anchor=south west, inner sep=0, text=white,
+        font=\sffamily\fontsize{10}{12}\selectfont]
+    at (12, 12) {\bookauthor};
+  \colorlet{ink}{white}
+  \begin{scope}[shift={(118,42)}, scale=0.78, transform shape]
+    \coverdiagram
+  \end{scope}
+\end{tikzpicture}
+\end{document}

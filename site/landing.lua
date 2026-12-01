@@ -38,6 +38,8 @@ function Pandoc(doc)
     return a < b
   end)
 
+  -- the repository (`make site` passes GITHUB_URL); each edition links to its folder
+  local github = stringify(doc.meta["github-url"] or ""):gsub("/$", "")
   local langs = {}
   for _, d in ipairs(dirs) do
     local m = read_meta(path.join({ d, "metadata.yaml" }))
@@ -52,12 +54,18 @@ function Pandoc(doc)
       pdf = exists(pdf) and pdf or "",
       ["pdf-label"] = stringify(m["site-pdf"] or "PDF"),
       ["language-name"] = stringify(m["language-name"] or d),
+      ["og-locale"] = stringify(m["og-locale"] or ""),
+      github = github ~= "" and (github .. "/tree/main/" .. d) or "",
+      ["github-label"] = stringify(m["site-github"] or "GitHub"),
     }))
   end
   doc.meta.languages = langs
   if #langs > 0 then
     doc.meta.lang = langs[1].lang
     doc.meta.pagetitle = langs[1].title
+    -- link previews (Open Graph) describe the site in its first language
+    doc.meta["site-description"] = langs[1].description
+    doc.meta["og-locale"] = langs[1]["og-locale"]
     doc.meta["multilingual"] = #langs > 1
   end
   return doc

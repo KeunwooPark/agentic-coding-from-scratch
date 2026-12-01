@@ -11,6 +11,25 @@ $endif$
 $if(site-description)$
 <meta name="description" content="$site-description$">
 $endif$
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="$book-title$">
+$if(is-index)$
+<meta property="og:title" content="$book-title$">
+$else$
+<meta property="og:title" content="$pagetitle$ · $book-title$">
+$endif$
+$if(site-description)$
+<meta property="og:description" content="$site-description$">
+$endif$
+<meta property="og:url" content="$site-url$$page-path$">
+<meta property="og:image" content="$site-url$img/$lang$/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$book-title$">
+$if(og-locale)$
+<meta property="og:locale" content="$og-locale$">
+$endif$
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../style.css">
 $if(highlighting-css)$
