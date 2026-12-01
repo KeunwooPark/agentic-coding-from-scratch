@@ -1,0 +1,43 @@
+% Chapter 7: the same change under behaviour tests only (all pass) versus with
+% a structure test (the shortcut around the keyword manager fails).
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=26mm, minimum height=7mm, font=\figtext\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=18mm, minimum height=6mm,
+                font=\figsmall, align=center},
+    pass/.style={draw=mid, minimum width=28mm, minimum height=7mm, font=\figsmall, align=center},
+    fail/.style={draw=ink, line width=1pt, fill=lite, minimum width=28mm, minimum height=7mm,
+                 font=\figsmall\bfseries, align=center},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    amb/.style={->, draw=ink, dashed},
+    tag/.style={font=\figtiny, text=mid},
+  ]
+  % ---- behaviour tests only ----
+  \node[ttl] at (-11, 12) {\tr{동작 테스트만 있을 때: 통과하는 지름길}{Behaviour tests only: the shortcut passes}};
+  \node[sub] at (-11, 7.5) {\tr{키워드는 잘 추가되므로 모든 테스트가 통과한다}{keywords still get added, so every test passes}};
+  \node[mod] (km) at (2, 0) {\tr{키워드 관리}{Keyword manager}};
+  \node[mod] (ln) at (2, -11) {\tr{관심사 자동 학습}{Interest learning}};
+  \node[dat] (cf) at (38, -5.5) {\tr{설정 파일}{settings file}};
+  \draw[arr] (km.east) -- (cf.west);
+  \draw[amb] (ln.east) -- (cf.west);
+  \node[pass] (p1) at (68, -5.5) {\tr{동작 테스트: 통과}{behaviour tests: pass}};
+
+  \draw[soft] (-11, -20) -- (83, -20);
+
+  % ---- with a structure test ----
+  \node[ttl] at (-11, -26) {\tr{구조 테스트가 있을 때: 드러나는 지름길}{With a structure test: the shortcut is caught}};
+  \node[sub] at (-11, -30.5) {\tr{규칙을 어긴 경로를 구조 테스트가 찾아낸다}{the structure test finds the path that breaks the rule}};
+  \node[mod] (km2) at (2, -38) {\tr{키워드 관리}{Keyword manager}};
+  \node[mod] (ln2) at (2, -49) {\tr{관심사 자동 학습}{Interest learning}};
+  \node[dat] (cf2) at (38, -43.5) {\tr{설정 파일}{settings file}};
+  \draw[arr] (km2.east) -- (cf2.west);
+  \draw[amb] (ln2.east) -- coordinate[pos=0.5] (x) (cf2.west);
+  \draw[ink, line width=1pt] ($(x)+(-1.6,-1.6)$) -- ($(x)+(1.6,1.6)$) ($(x)+(-1.6,1.6)$) -- ($(x)+(1.6,-1.6)$);
+  \node[pass] (p2) at (68, -38) {\tr{동작 테스트: 통과}{behaviour tests: pass}};
+  \node[fail] (f2) at (68, -49) {\tr{구조 테스트: 실패}{structure test: fail}};
+  \node[tag, anchor=west] at (-11, -57) {\tr{규칙: 키워드 관리 모듈만 설정 파일을 읽고 쓸 수 있다.}{Rule: only the keyword manager may read or write the settings file.}};
+\end{tikzpicture}
+\end{fig}\end{document}
