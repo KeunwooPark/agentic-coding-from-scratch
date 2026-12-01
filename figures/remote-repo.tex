@@ -1,0 +1,31 @@
+% Chapter 8: every local repository pushes to and pulls from one remote
+% repository, which is also where review and deployment start.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=30mm, minimum height=9mm, text width=27mm,
+                font=\figtext\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=22mm, minimum height=7mm,
+                font=\figsmall, align=center},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    lbl/.style={font=\figsmall},
+    tag/.style={font=\figtiny, text=mid},
+  ]
+  \node[ttl] at (-11, 19) {\tr{원격 저장소를 통한 공유}{Sharing through a remote repository}};
+  \node[sub] at (-11, 14.5) {\tr{모든 저장소가 원격 저장소와 커밋을 주고받는다}{every repository exchanges commits with the remote repository}};
+
+  \node[mod] (rm) at (36, 0) {\tr{원격 저장소}{Remote repository}};
+  \node[tag, anchor=south] at (36, 5) {\tr{풀 리퀘스트: 병합하기 전의 검토}{pull request: review before merging}};
+  \node[mod] (me) at (6, -26) {\tr{내 컴퓨터의 저장소}{Repository on my computer}};
+  \node[mod] (ot) at (66, -26) {\tr{다른 사람이나 에이전트의 저장소}{Repository of another person or agent}};
+  \node[dat] (dp) at (36, -26) {\tr{배포와 CI/CD}{deployment and CI/CD}};
+
+  \draw[arr] ($(me.north)+(-6,0)$) -- node[midway, above left, lbl] {\tr{푸시}{push}} ($(rm.south)+(-11,0)$);
+  \draw[arr] ($(rm.south)+(-5,0)$) -- node[midway, below right, lbl, xshift=-1mm] {\tr{풀}{pull}} ($(me.north)+(4,0)$);
+  \draw[arr] ($(ot.north)+(6,0)$) -- node[midway, above right, lbl] {\tr{푸시}{push}} ($(rm.south)+(11,0)$);
+  \draw[arr] ($(rm.south)+(5,0)$) -- node[midway, below left, lbl, xshift=1mm] {\tr{풀}{pull}} ($(ot.north)+(-4,0)$);
+  \draw[arr] (rm.south) -- (dp.north);
+\end{tikzpicture}
+\end{fig}\end{document}

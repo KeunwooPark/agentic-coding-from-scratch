@@ -1,0 +1,36 @@
+% Chapter 9: two ways production changes. Editing on the server leaves a change
+% that is not in the repository; going through commit, tests and deployment
+% keeps one path.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum height=7mm, font=\figsmall\bfseries, align=center, text height=1.6ex, text depth=.4ex},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=14mm, minimum height=6mm,
+                font=\figsmall, align=center, text height=1.6ex, text depth=.4ex},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    amb/.style={->, draw=ink, dashed},
+    tag/.style={font=\figtiny, text=mid},
+  ]
+  % ---- direct edit ----
+  \node[ttl] at (-11, 12) {\tr{서버에서 직접 하는 수정: 기록이 남지 않는 변경}{Editing on the server: a change with no record}};
+  \node[sub] at (-11, 7.5) {\tr{서버의 코드가 저장소의 코드와 달라진다}{the code on the server no longer matches the repository}};
+  \node[mod, minimum width=14mm] (a1) at (-4, -3) {\tr{에이전트}{Agent}};
+  \node[mod, minimum width=21mm] (p1) at (72.5, -3) {\tr{프로덕션 환경}{Production}};
+  \draw[amb] (a1.east) -- node[above, font=\figtiny, text=ink] {\tr{커밋도 테스트도 거치지 않는 수정}{an edit that skips commits and tests}} (p1.west);
+
+  \draw[soft] (-11, -12) -- (83, -12);
+
+  % ---- through deployment ----
+  \node[ttl] at (-11, -18) {\tr{배포를 통한 변경: 하나뿐인 경로}{Changing through deployment: the only path}};
+  \node[sub] at (-11, -22.5) {\tr{모든 변경이 커밋, 테스트, 배포를 거친다}{every change goes through a commit, the tests and a deployment}};
+  \node[mod, minimum width=14mm] (a2) at (-4, -33) {\tr{에이전트}{Agent}};
+  \node[dat] (cm) at (14.25, -33) {\tr{커밋}{commit}};
+  \node[dat] (ts) at (32.5, -33) {\tr{테스트}{tests}};
+  \node[dat] (dp) at (50.75, -33) {\tr{배포}{deploy}};
+  \node[mod, minimum width=21mm] (p2) at (72.5, -33) {\tr{프로덕션 환경}{Production}};
+  \draw[arr] (a2) -- (cm); \draw[arr] (cm) -- (ts); \draw[arr] (ts) -- (dp); \draw[arr] (dp) -- (p2);
+  \node[tag, anchor=west] at (-11, -41) {\tr{프로덕션 환경에서 실행되는 것은 언제나 저장소에 있는 특정 버전이다.}{What runs in production is always a specific version from the repository.}};
+\end{tikzpicture}
+\end{fig}\end{document}

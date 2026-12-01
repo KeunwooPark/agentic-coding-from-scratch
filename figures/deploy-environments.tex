@@ -1,0 +1,41 @@
+% Chapter 9: the same version of the code runs in the development and the
+% production environment; only the settings differ.
+\input{figures/_preamble}
+\begin{document}\begin{fig}
+\begin{tikzpicture}[x=1mm, y=1mm,
+    mod/.style={draw=ink, line width=0.8pt, fill=lite, rounded corners=1mm,
+                minimum width=26mm, minimum height=7mm, text width=24mm,
+                font=\figsmall\bfseries, align=center},
+    dat/.style={draw=mid, rounded corners=3mm, minimum width=26mm, minimum height=7mm,
+                text width=23mm, font=\figtiny, align=center},
+    env/.style={draw=soft, fill=pale, rounded corners=1.5mm},
+    rep/.style={draw=ink, line width=0.8pt, rounded corners=1mm, minimum width=18mm,
+                minimum height=7mm, text width=16mm, font=\figsmall, align=center},
+    ttl/.style={font=\figtext\bfseries, anchor=west},
+    sub/.style={font=\figsmall, text=mid, anchor=west},
+    hd/.style={font=\figtext\bfseries},
+    tag/.style={font=\figtiny, text=mid},
+  ]
+  \node[ttl] at (-11, 16) {\tr{같은 코드가 실행되는 두 환경}{Two environments running the same code}};
+  \node[sub] at (-11, 11.5) {\tr{환경마다 달라지는 것은 코드가 아니라 설정이다}{what differs between environments is the settings, not the code}};
+
+  \draw[env] (-11, -37) rectangle (19, 6);
+  \draw[env] (53, -37) rectangle (83, 6);
+  \node[hd] at (4, 2) {\tr{개발 환경}{Development}};
+  \node[tag] at (4, -2) {\tr{내 컴퓨터}{my computer}};
+  \node[hd] at (68, 2) {\tr{프로덕션 환경}{Production}};
+  \node[tag] at (68, -2) {\tr{항상 켜져 있는 서버}{a server that is always on}};
+
+  \node[mod] (c1) at (4, -10) {\tr{같은 버전의 코드}{the same version of the code}};
+  \node[mod] (c2) at (68, -10) {\tr{같은 버전의 코드}{the same version of the code}};
+  \node[rep] (rp) at (36, -10) {\tr{원격 저장소}{remote repository}};
+  \draw[arr] (c1.east) -- node[above, tag, pos=0.47] {\tr{푸시}{push}} (rp.west);
+  \draw[arr] (rp.east) -- node[above, tag, pos=0.4] {\tr{배포}{deploy}} (c2.west);
+
+  \node[dat] at (4, -21) {\tr{저장해 둔 뉴스 페이지}{stored news pages}};
+  \node[dat] at (4, -30.5) {\tr{가짜 메일 발송 장치}{a fake mail sender}};
+  \node[dat] at (68, -21) {\tr{실제 뉴스 사이트}{real news sites}};
+  \node[dat] at (68, -30.5) {\tr{실제 메일 발송}{real mail delivery}};
+  \node[tag, align=center] at (36, -25.5) {\tr{환경마다\\다른 설정}{settings that\\differ by\\environment}};
+\end{tikzpicture}
+\end{fig}\end{document}
