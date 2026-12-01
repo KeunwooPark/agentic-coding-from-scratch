@@ -47,7 +47,7 @@ I think agentic coding is **the work of aligning the mental models of the engine
 
 There are again several reasons why aligning mental models is hard. First, the engineer's own mental model is vague. Second, even a clear mental model is hard to explain precisely. Third, mental models change during development. This is a problem that won't be solved even if AI agents become superintelligent, because it is a problem of communication.
 
-### The code is the source
+### The code is the source of truth
 
 Picture a situation where you keep aligning mental models over time. What is the standard for judging whether a mental model matches the current system? The code. However much we want to get away from code, the root of the system is the code. So below a certain level, the discussion becomes a discussion at the level of code. A discussion at the level of code doesn't mean talking about the code line by line. It means talking in terms of domain knowledge that exists only in the code. And code-level domain knowledge is not expressed in everyday language. That is why what the AI agent says is hard to understand.
 

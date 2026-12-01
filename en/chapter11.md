@@ -1,8 +1,8 @@
-# Chapter 11: Web/App Applications
+# Chapter 11: Web and Mobile Applications
 
-People who are just starting out with agentic coding will probably, more often than not, be building a web or app application. Even if not, most software these days is a web or app application, so I think it is important to understand the basic structure of this kind of software. You have to know how it is structured and how it works to be able to talk with an AI agent. Otherwise you won't understand much of what the agent says.
+People who are just starting out with agentic coding will probably, more often than not, be building a web or mobile app. Even if not, most software these days is a web or mobile app, so I think it is important to understand the basic structure of this kind of software. You have to know how it is structured and how it works to be able to talk with an AI agent. Otherwise you won't understand much of what the agent says.
 
-This chapter looks at the basic concepts and structure of web and app applications.
+This chapter looks at the basic concepts and structure of web and mobile applications.
 
 ## Client and server
 

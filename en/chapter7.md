@@ -37,7 +37,7 @@ A unit test runs just one module, so it is fast, and when it fails you know at o
 
 An integration test connects several modules and checks them together. Among these, a test that runs the system from start to finish the way it is really used is called an E2E (end-to-end) test. For the news summary report system, you could write tests like these.
 
-| Scope connected | Input | Expected result |
+| Modules connected | Input | Expected result |
 |---|---|---|
 | Fetching and summarizing | A news page saved in advance | A summary of that article is produced |
 | The whole system | Three news pages saved in advance | One report email with the three summaries is delivered |
@@ -62,7 +62,7 @@ A structure test checks rules about which module may use which module. For the n
 | No modules may form a dependency that goes round in a circle | Dependency | Any newly tangled dependency |
 | Only the article status module may read and write the article status store | Mismatch | A module keeping its own separate list of "processed articles" |
 
-Let's go through the exception from Chapter 3 again, this time with tests in place. You ask the AI agent to add an interest-learning module. The agent builds it to edit the settings file directly. The unit tests and the integration tests all pass, because keywords get added and the report arrives. But the structure test fails, because the interest-learning module broke the rule that only the keyword manager may write the settings file. The agent sees the failed test and changes the interest-learning module to go through the keyword manager. This way, a stable system structure can be kept even though the engineer doesn't look at the code.
+Let's go through the exception from Chapter 3 again, this time with tests in place. You ask the AI agent to add an interest-learning module. The agent builds it to edit the settings file directly. The unit tests and the integration tests all pass, because keywords get added and the report arrives. But the structure test fails, because the interest-learning module broke the rule that only the keyword manager may write to the settings file. The agent sees the failed test and changes the interest-learning module to go through the keyword manager. This way, a stable system structure can be kept even though the engineer doesn't look at the code.
 
 ![Two test results for the same change. With behavior tests only, every test passes even though the interest-learning module edits the settings file directly. With a structure test, the path that breaks the rule shows up as a failure.](../img/en/structure-test.png)
 

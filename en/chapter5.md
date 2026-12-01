@@ -24,13 +24,13 @@ What fills these gaps from outside the LLM is the harness.
 
 The term doesn't seem to be fully settled yet, but I define the harness as everything around the LLM that is not the LLM. This is often put as [agent = model + harness](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness).
 
-The simplest harness is the "system prompt." A system prompt is a fixed set of instructions that always goes in before the input. For example, it might say "Always answer in Korean." The user didn't type it, but it is added to the LLM's input, so it is harness.
+The simplest harness is the "system prompt." A system prompt is a fixed set of instructions that always goes in before the input. For example, it might say "Always answer in Korean." The user didn't type it, but it is added to the LLM's input, so it is part of the harness.
 
-A "[skill](https://agentskills.io/)" is harness too. Put simply, a skill is a set of instructions written in advance. A skill consists of a file holding the instructions and, if needed, files such as scripts to use with it. Normally the agent knows only each skill's name and one-line description; when the input matches a skill's description, it then reads that skill's full instructions. Unlike the system prompt, which is always included, a skill is added only when needed.
+A "[skill](https://agentskills.io/)" is part of the harness too. Put simply, a skill is a set of instructions written in advance. A skill consists of a file holding the instructions and, if needed, files such as scripts to use with it. Normally the agent knows only each skill's name and one-line description; when the input matches a skill's description, it then reads that skill's full instructions. Unlike the system prompt, which is always included, a skill is added only when needed.
 
 ![How a skill enters the LLM's input. Normally only the skill's name and description are in the input. When the input to the module matches the skill's description, the agent reads the instructions file and adds the full instructions to the input.](../img/en/skill-loading.png)
 
-Code can be harness too, not just prompts. For example, [Hermes Agent](https://github.com/NousResearch/hermes-agent) has [a feature](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals) where, once the user sets a goal, a separate LLM judges at the end of every turn whether the goal has been met, and if not, feeds the agent a prompt telling it to continue. [OpenClaw](https://github.com/openclaw/openclaw) has code that wakes the agent at set times to check its to-do list. In both cases the LLM doesn't start working again by itself; code outside the LLM calls the LLM again.
+Code can be part of the harness too, not just prompts. For example, [Hermes Agent](https://github.com/NousResearch/hermes-agent) has [a feature](https://hermes-agent.nousresearch.com/docs/user-guide/features/goals) where, once the user sets a goal, a separate LLM judges at the end of every turn whether the goal has been met, and if not, feeds the agent a prompt telling it to continue. [OpenClaw](https://github.com/openclaw/openclaw) has code that wakes the agent at set times to check its to-do list. In both cases the LLM doesn't start working again by itself; code outside the LLM calls the LLM again.
 
 ## Agent systems
 

@@ -71,6 +71,10 @@ $endif$
 \setlength\footnotemargin{1.2em}
 \renewcommand\footnotesize{\fontsize{7.5}{11}\selectfont}
 \usepackage[font=small,labelformat=empty]{caption}
+% tables (pandoc writes them as longtable)
+\usepackage{longtable,booktabs,array}
+\usepackage{calc}  % column widths: (\linewidth - ...) * \real{...}
+\AtBeginEnvironment{longtable}{\small\renewcommand\arraystretch{1.35}}
 \usepackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
 \hypersetup{pdftitle={$title$}, pdfauthor={$author$}}
 

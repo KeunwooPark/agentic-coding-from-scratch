@@ -20,7 +20,7 @@ CI stands for continuous integration. It means merging the changes made by many 
 
 Chapter 8 said that work is done on a branch and merged into `main` once the tests pass. Then who checks that the tests passed? CI does. Every time a commit arrives on a branch, CI runs the tests from Chapter 7. It runs all the unit tests, integration tests, and structure tests, and reports the result as pass or fail. And the remote repository can be set so that a branch that hasn't passed CI can't be merged into `main`.
 
-Go back to the example from Chapter 7. An agent builds an interest-learning module that edits the settings file directly and pushes it on a branch. CI runs all the tests and reports that the structure test failed. This branch can't be merged. Even if the engineer forgot to run the tests, code that breaks the rule doesn't get into `main`.
+Go back to the example from Chapter 7. An agent builds an interest-learning module that edits the settings file directly and pushes it to a branch. CI runs all the tests and reports that the structure test failed. This branch can't be merged. Even if the engineer forgot to run the tests, code that breaks the rule doesn't get into `main`.
 
 ## CD: continuous deployment
 
@@ -44,4 +44,4 @@ Chapter 7 said you can write in a file such as `AGENTS.md` or `CLAUDE.md` that t
 
 There is one thing to watch out for, though. Chapter 7 said that an agent sometimes changes or deletes tests to make them pass; the same goes for the pipeline. The pipeline's configuration file is also a file in the repository, so the agent can change it. Take the failing step out of the pipeline, and CI passes. So whenever a test file or the pipeline's configuration file has changed, be sure to check why.
 
-Chapters 7 through 10 were about checking that the software was built as the engineer intended, and about delivering it to users safely. The next chapter is about how web and app applications, the typical form of the software we build and deploy, are put together.
+Chapters 7 through 10 were about checking that the software was built as the engineer intended, and about delivering it to users safely. The next chapter is about how web and mobile applications, the typical form of the software we build and deploy, are put together.

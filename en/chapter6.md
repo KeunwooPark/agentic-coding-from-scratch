@@ -10,7 +10,7 @@ As AI agents have improved, errors where the code doesn't run at all have become
 
 What is interesting is that these bugs are harder to find. With an error where the code doesn't run at all, the software tells you where the problem occurred, so it is easy to know that there is a problem and where to look. You still have to think to find the cause, but you can grasp the problem quickly.
 
-In agentic coding, on the other hand, the software almost never raises an error, so everything looks fine. As a result, you don't notice even as the software gradually turns into something different from what I intended.
+In agentic coding, on the other hand, the software almost never raises an error, so everything looks fine. As a result, you don't notice even as the software gradually turns into something different from what you intended.
 
 ![An error that shows itself and a bug that grows quietly. An error shows up at once as the program stops, and is soon fixed. A bug is the software drifting away from my intent little by little while the program runs fine, so it is hard to notice.](../img/en/silent-bug.png)
 

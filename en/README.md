@@ -48,7 +48,7 @@ On the other hand, if your goal is to build only what you need for yourself and 
 8. [Version Control](chapter8.md)
 9. [Deployment](chapter9.md)
 10. [CI/CD](chapter10.md)
-11. [Web/App Applications](chapter11.md)
+11. [Web and Mobile Applications](chapter11.md)
 12. [Security](chapter12.md)
 13. [Development Methodology](chapter13.md)
 14. [What Matters More Than Coding](chapter14.md)
